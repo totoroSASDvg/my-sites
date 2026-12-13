@@ -134,17 +134,6 @@ footer ul{padding-left:1.2em}
 </style>
 </head>
 <body>
-<section id="auto-latest" style="max-width:900px;margin:24px auto;padding:0 20px;font-family:system-ui,sans-serif">
-<h2>🆕 最新自動抓取（每天晚上自動更新）</h2>
-<div id="auto-list">載入中…</div>
-</section>
-<script>
-fetch('data.json').then(r=>r.json()).then(d=>{
-  const list=document.getElementById('auto-list');
-  const items=(d.entries||[]).filter(e=>e.date>='2026-12-12').sort((a,b)=>b.date.localeCompare(a.date));
-  list.innerHTML=items.length?items.map(e=>'<article style="border:1px solid #8884;border-radius:12px;padding:14px;margin:10px 0"><div style="opacity:.7;font-size:14px">'+e.date+'｜'+e.source+'</div><a href="'+e.url+'" target="_blank" rel="noopener" style="font-size:18px;font-weight:700">'+e.title+'</a><p>'+(e.summary||'')+'</p></article>').join(''):'尚無新資料';
-}).catch(()=>{document.getElementById('auto-list').textContent='資料載入失敗';});
-</script>
 
 <main class="wrap">
 
@@ -558,6 +547,17 @@ fetch('data.json').then(r=>r.json()).then(d=>{
 
   apply();
 })();
+</script>
+<section id="auto-latest" style="max-width:900px;margin:24px auto;padding:0 20px;font-family:system-ui,sans-serif">
+<h2>🆕 最新自動抓取（每天晚上自動更新）</h2>
+<div id="auto-list">載入中…</div>
+</section>
+<script>
+fetch('data.json').then(r=>r.json()).then(d=>{
+  const list=document.getElementById('auto-list');
+  const items=(d.entries||[]).filter(e=>e.date>='2026-12-12').sort((a,b)=>b.date.localeCompare(a.date));
+  list.innerHTML=items.length?items.map(e=>'<article style="border:1px solid #8884;border-radius:12px;padding:14px;margin:10px 0"><div style="opacity:.7;font-size:14px">'+e.date+'｜'+e.source+'</div><a href="'+e.url+'" target="_blank" rel="noopener" style="font-size:18px;font-weight:700">'+e.title+'</a><p>'+(e.summary||'')+'</p></article>').join(''):'尚無新資料';
+}).catch(()=>{document.getElementById('auto-list').textContent='資料載入失敗';});
 </script>
 </body>
 </html>
