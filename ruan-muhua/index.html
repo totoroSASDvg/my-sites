@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>阮慕驊近一個月觀點時間軸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface2:#f7f9fb; --ink:#14212e; --muted:#5b6b7a;
+  --line:#d7dee6; --navy:#12314e; --navy2:#0d2438; --amber:#b7791f; --amber-bg:#fdf3e0;
+  --red:#b42318; --red-bg:#fdecea; --teal:#0f766e; --teal-bg:#e6f4f1; --blue-bg:#e8eff7;
+  --shadow:0 10px 30px rgba(18,49,78,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c141c;--surface:#14212e;--surface2:#182837;--ink:#e8eef4;--muted:#a7b6c4;--line:#2a3d4f;
+  --navy:#9fc3e8;--navy2:#0a1a29;--amber:#e3b341;--amber-bg:#2e2716;--red:#ff8a7a;--red-bg:#35201d;
+  --teal:#5fd3c4;--teal-bg:#15302d;--blue-bg:#1b3049;--shadow:none;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:var(--navy);text-underline-offset:3px}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.3;margin:0}
+.eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.14em;color:var(--amber);text-transform:none}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:6px}
+.hero-main{background:var(--navy2);color:#eef4fa;border-radius:20px;padding:30px 30px 26px;box-shadow:var(--shadow)}
+.hero-main .eyebrow{color:#e3b341}
+.hero-main h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;margin:8px 0 12px}
+.hero-main p{margin:0;color:#c9d8e6;max-width:42em}
+.verdict{margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px}
+.verdict strong{font-size:1.18rem;color:#fff}
+.verdict p{margin-top:4px;font-size:.95rem}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.meta-row span{font-size:.82rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;color:#dbe7f2}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.panel h2{font-size:1.12rem;margin-bottom:12px}
+.alloc{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:.82rem;font-weight:700;color:#fff}
+.alloc div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
+.alloc .cash{flex:70;background:#12314e}.alloc .core{flex:20;background:#2f6f8f}.alloc .short{flex:10;background:#b7791f}
+@media (prefers-color-scheme:dark){.alloc .cash{background:#2c5f8f}}
+.alloc-legend{list-style:none;margin:12px 0 0;padding:0;font-size:.9rem;color:var(--muted)}
+.alloc-legend li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.alloc-legend li:last-child{border-bottom:0}
+.alloc-legend b{color:var(--ink)}
+.note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-top:18px}
+.keylines{list-style:none;margin:0;padding:0}
+.keylines li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.keylines li:last-child{border-bottom:0}
+.keylines .num{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.25rem;min-width:6.2em;color:var(--navy)}
+.keylines .num.danger{color:var(--red)}
+.keylines p{margin:0;font-size:.93rem}
+.keylines small{display:block;color:var(--muted)}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-cap{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.evolution{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.evolution b{margin-right:4px}
+.evolution .step{background:var(--blue-bg);border-radius:999px;padding:5px 13px;font-size:.9rem;font-weight:700}
+.evolution .arr{color:var(--muted)}
+section.block{margin-top:34px}
+section.block>h2{font-size:1.5rem;margin-bottom:6px}
+section.block>.sub{color:var(--muted);margin:0 0 16px;max-width:60em}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.92rem}
+.chip[aria-pressed="true"]{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:#2c5f8f;border-color:#2c5f8f}}
+.control-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center}
+.search{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--surface);color:var(--ink)}
+.order-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 16px;font-weight:700}
+.count{color:var(--muted);font-size:.9rem}
+.timeline{margin-top:8px;display:grid;gap:14px}
+.entry{display:grid;grid-template-columns:118px 1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.entry[hidden]{display:none}
+.date-rail{background:var(--surface2);border-right:1px solid var(--line);padding:20px 14px;text-align:center}
+.date-rail .d{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.35rem;color:var(--navy);line-height:1.2}
+.date-rail .w{color:var(--muted);font-size:.85rem;margin-top:2px}
+.date-rail .src{margin-top:12px;font-size:.8rem;font-weight:700;background:var(--blue-bg);border-radius:8px;padding:4px 6px;line-height:1.45}
+.entry-body{padding:20px 22px}
+.entry-body h3{font-size:1.22rem;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.tag.stance{border:0}
+.stance-cautious{background:var(--amber-bg);color:var(--amber)}
+.stance-defensive{background:var(--red-bg);color:var(--red)}
+.stance-neutral{background:var(--blue-bg);color:var(--navy)}
+.stance-active{background:var(--teal-bg);color:var(--teal)}
+.entry-body ul{margin:0;padding-left:1.25em}
+.entry-body li{margin:4px 0}
+.meaning{margin-top:12px;background:var(--surface2);border-radius:12px;padding:11px 15px;font-size:.94rem}
+.meaning b{color:var(--navy)}
+.src-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem}
+.src-links a{display:inline-flex;align-items:center;min-height:36px;font-weight:700}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:36px;display:flex;align-items:center}
+details p,details li{font-size:.93rem;color:var(--muted)}
+.empty{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.mini h3{font-size:1.05rem;margin-bottom:8px}
+.mini p,.mini li{font-size:.93rem}
+.mini ul{margin:0;padding-left:1.2em}
+.mini .big{font-family:"Noto Serif TC",serif;font-size:1.7rem;font-weight:900;color:var(--navy);line-height:1.2}
+.watch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.alert-list{list-style:none;margin:0;padding:0}
+.alert-list li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:.95rem}
+.alert-list li:last-child{border-bottom:0}
+.alert-list li::before{content:"!";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--red-bg);color:var(--red);font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.88rem}
+footer ul{padding-left:1.2em}
+@media (max-width:860px){
+  .hero,.grid2,.watch{grid-template-columns:1fr}
+  .cards3{grid-template-columns:1fr}
+  .hero-main{padding:24px 20px}
+  .entry{grid-template-columns:1fr}
+  .date-rail{display:flex;align-items:center;gap:12px;text-align:left;border-right:0;border-bottom:1px solid var(--line);padding:13px 18px}
+  .date-rail .d{font-size:1.15rem}
+  .date-rail .w{margin-top:0}
+  .date-rail .src{margin-top:0;margin-left:auto}
+  .entry-body{padding:17px 18px}
+  .keylines .num{min-width:5.4em;font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.controls{display:none}.entry,.panel,.mini{box-shadow:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">2026 年 11 月 14 日 – 12 月 11 日 · 公開節目與發文整理</div>
+      <h1>阮慕驊近一個月<br>觀點時間軸</h1>
+      <p>這一個月台股從近 5 萬點殺到 3 萬 6 千多點，他的態度一路從「殺估值、換標的」，走到「現金為王、先活下去」，最後定調為保守但不空手：留 7 成現金，只用 1 成短線打帶跑，等明年 1 月法說會定調。</p>
+      <div class="verdict">
+        <strong>最新定調（12/11）：別期待 V 轉，準備長期抗戰</strong>
+        <p>長均線下彎又量縮，整理可能長達 3 季到 1 年；明年上半年重返 5 萬點機率偏低，下半年、尤其第 4 季才較有機會。7 成資金計畫在明年上半年視情況分批布局，1、2 月風險相對高。</p>
+      </div>
+      <div class="meta-row">
+        <span>整理至 2026/12/12</span>
+        <span>每個交易日晚上檢查更新</span>
+        <span>重大觀點變化才通知</span>
+      </div>
+    </div>
+
+    <div class="panel" aria-label="目前資金配置">
+      <h2>他現在的錢怎麼放</h2>
+      <div class="alloc" role="img" aria-label="現金 70%、基本持股 20%、短線操作 10%">
+        <div class="cash">現金 70%</div><div class="core">20%</div><div class="short">10%</div>
+      </div>
+      <ul class="alloc-legend">
+        <li><span>現金</span><b>7 成，等 1 月定調再加碼</b></li>
+        <li><span>基本持股</span><b>台積電、ETF、權值股</b></li>
+        <li><span>短線操作</span><b>打帶跑，有賺就跑</b></li>
+        <li><span>長期定期定額</span><b>不動，照常扣款</b></li>
+      </ul>
+      <p class="note">12/7《下班經濟學》與 12/10《鈔錢部署》兩度公開同一配置；12/11 大跌日他「狂按買進」，買的是那 1 成短線部位，不是把 7 成現金全押進去。</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel chart-box">
+      <h2>這一個月的盤：反彈過，但沒站穩</h2>
+      <svg viewBox="0 0 640 300" role="img" aria-label="加權指數關鍵點位走勢示意：10月6日高點49,969，11月20日收36,033，12月3日收42,043，12月11日收36,814">
+        <line x1="56" y1="42" x2="612" y2="42" stroke="var(--line)" stroke-dasharray="3 5"/>
+        <line x1="56" y1="128" x2="612" y2="128" stroke="var(--amber)" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <line x1="56" y1="238" x2="612" y2="238" stroke="var(--red)" stroke-dasharray="6 5" stroke-width="1.5"/>
+        <text x="60" y="120" font-size="13" fill="var(--amber)" font-weight="700">40,000 站穩才算回穩</text>
+        <text x="60" y="230" font-size="13" fill="var(--red)" font-weight="700">36,000 不能再探</text>
+        <polyline points="80,42 300,222 470,84 510,70 596,198" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="var(--navy)">
+          <circle cx="80" cy="42" r="5"/><circle cx="300" cy="222" r="5"/><circle cx="510" cy="70" r="5"/>
+        </g>
+        <circle cx="596" cy="198" r="6" fill="var(--red)"/>
+        <g font-size="13.5" fill="var(--ink)" font-weight="700">
+          <text x="66" y="26">10/6 高點 49,969</text>
+          <text x="238" y="252">11/20 收 36,033</text>
+          <text x="452" y="52">12/3 收 42,043</text>
+          <text x="478" y="184">12/11 收 36,814</text>
+        </g>
+        <text x="238" y="272" font-size="12" fill="var(--muted)">盤中低 35,739</text>
+      </svg>
+      <p class="chart-cap">只標來源有提及的關鍵點位，非完整 K 線。11/20 探底後 7 個交易日反彈逾 15%，但沒突破收復一半跌幅的 42,854，12/7 再跌破 4 萬點，他因此判定這只是跌深反彈、不是回升格局。</p>
+    </div>
+
+    <div class="panel">
+      <h2>四條關鍵線</h2>
+      <ul class="keylines">
+        <li><span class="num danger">36,000</span><p><b>大盤防線，不能再探</b><small>11/20 前波低點附近。再探代表實質利空、短線恐破底；不探、快速站回 4 萬並站穩，才可能是假警報。</small></p></li>
+        <li><span class="num danger">2,000 元</span><p><b>台積電生死線</b><small>假跌破就不該破 2,000；收盤跌破又站不回，恐走入歷史統計中較弱勢的劇本。</small></p></li>
+        <li><span class="num">35,000–36,000</span><p><b>估值便宜區（有條件）</b><small>若 2027 年 EPS 成長 30%，前瞻本益比 13 倍算便宜、殺估值已滿足；若成長下修到 20% 或 10%，就不便宜。</small></p></li>
+        <li><span class="num">明年 1 月</span><p><b>定調時點</b><small>台積電法說會＋雲端大廠（CSP）財報與展望，確認 AI 基本面有沒有轉向，再決定是否大舉加碼。</small></p></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="evolution" aria-label="觀點演變">
+    <b>觀點演變</b>
+    <span class="step">殺估值、市場換標的</span><span class="arr">→</span>
+    <span class="step">流動性套現、現金為王</span><span class="arr">→</span>
+    <span class="step">外資集中賣台積電</span><span class="arr">→</span>
+    <span class="step">反彈只是跌深反彈</span><span class="arr">→</span>
+    <span class="step">7 成現金、1 成短打</span><span class="arr">→</span>
+    <span class="step">長期抗戰、等 1 月定調</span>
+  </div>
+
+  <section class="block" id="timeline">
+    <h2>時間軸：他每一步怎麼判斷</h2>
+    <p class="sub">依公開節目、直播與發文整理，每條附來源連結。態度標籤是依內容歸納，方便看他從謹慎走到防禦的過程。</p>
+
+    <div class="controls">
+      <div class="chips" role="group" aria-label="依主題篩選">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="market" aria-pressed="false">盤勢趨勢</button>
+        <button class="chip" data-filter="tsmc" aria-pressed="false">台積電</button>
+        <button class="chip" data-filter="macro" aria-pressed="false">總經・輝達</button>
+        <button class="chip" data-filter="alloc" aria-pressed="false">配置・操作</button>
+        <button class="chip" data-filter="sector" aria-pressed="false">族群・ETF</button>
+      </div>
+      <div class="control-row">
+        <input class="search" id="search" type="search" placeholder="搜尋關鍵字：36,000、現金、ASIC、輝達…" aria-label="搜尋觀點">
+        <button class="order-btn" id="orderBtn" type="button">改看時間順序</button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+
+    <div class="timeline" id="timelineList">
+
+      <article class="entry" data-date="2026-12-11" data-cat="market alloc sector">
+        <div class="date-rail"><div><div class="d">12/11</div><div class="w">週五</div></div><div class="src">《小宇宙大爆發》<br>＋臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-defensive">態度：防禦・長期抗戰</span><span class="tag">盤勢</span><span class="tag">ASIC</span></div>
+          <h3>大盤崩 2,065 點，他狂按買進，卻說別期待 V 轉</h3>
+          <ul>
+            <li>加權指數跌 2,065 點收 36,814，台積電盤中觸及 2,000、收 2,010。他在臉書自嘲「我是不是瘋了，為什麼狂按買進」，但買的仍是 1 成短線部位。</li>
+            <li>技術面：季線、半年線下彎又量縮，動能消失，V 轉機率極低；4 年多頭若轉折，整理恐需 <b>3 季到 1 年</b>，明年上半年重返 5 萬點機率偏低。</li>
+            <li>反彈壓力用黃金分割看：0.382 在 41,175、收復一半在 42,854；12/2 收 41,252 後沒能突破，證明只是跌深反彈。</li>
+            <li>2027 年成長主軸看 <b>ASIC</b>（出貨年增率高於 GPU），但這是市場共識最高的方向，AI 成長不如預期時也會同步踩空。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>這是他一個月來最明確的定調——趨勢與動能同步向下，先放棄 V 轉幻想；不要在恐慌低點一次砍光，趁反彈分 2–3 批把組合波動降下來。</div>
+          <details><summary>他提到的 ASIC 布局方式</summary>
+            <p>先用含 ASIC 成分股的 ETF（他舉例 00947、00891、00830）取代單押個股；個股則分「ASIC 三雄」：聯發科偏穩健、世芯-KY 爆發力最強但客戶集中波動最大、創意介於兩者之間，依風險承受度調整。</p>
+          </details>
+          <div class="src-links">
+            <a href="https://app.storm.mg/article/11190273" target="_blank" rel="noopener">風傳媒報導 ↗</a>
+            <a href="https://wantrich.chinatimes.com/news/20261211900215-420101" target="_blank" rel="noopener">旺得富理財網 ↗</a>
+            <a href="https://today.line.me/tw/v3/article/EXWklJP?utm_source=fbshare" target="_blank" rel="noopener">太報（狂按買進）↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-12-10" data-cat="macro">
+        <div class="date-rail"><div><div class="d">12/10</div><div class="w">週四</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-cautious">態度：謹慎</span><span class="tag">聯準會</span><span class="tag">輝達</span></div>
+          <h3>Fed 升息、輝達補交財報：兩件大事揭曉，隱憂還沒消失</h3>
+          <ul>
+            <li>聯準會 12/9 升息 1 碼至 4.00%–4.25%（今年第 2 次），點陣圖暗示 2027 年可能再升 2–3 次；但費半當天漲 3.29%、10 年期美債殖利率下滑，市場反應平穩。</li>
+            <li>輝達在期限當天補交季報，最壞的再次延遲沒發生；但證券集體訴訟與 SEC、司法部、商務部等調查仍在進行，輸台受管制產品也在審查中。</li>
+            <li>他的結論：不確定性從「財報何時交」變成「調查還要多久」，金融條件收緊與 AI 金融泡沫疑慮仍未消失。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>利空揭曉不等於利空出盡。升息路徑往 2027 年延伸，正是他 11/14 就提醒要盯點陣圖的原因。</div>
+          <div class="src-links"><a href="https://fnc.ebc.net.tw/mobilenews/content/224476" target="_blank" rel="noopener">東森財經報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-12-10" data-cat="market tsmc alloc">
+        <div class="date-rail"><div><div class="d">12/10</div><div class="w">週四首播</div></div><div class="src">《鈔錢部署》<br>12/7 錄影</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-defensive">態度：防禦・等 1 月</span><span class="tag">估值</span><span class="tag">台積電 2,000</span></div>
+          <h3>估值殺得差不多了，但便宜與否要看明年獲利</h3>
+          <ul>
+            <li>若 2027 年上市櫃 EPS 成長 30%，大盤 35,000–36,000 點、前瞻本益比 13 倍已算便宜，殺估值的跌幅大致滿足；若成長下修至 20% 或 10%，13 倍就不便宜。</li>
+            <li>台積電若只是假跌破就不該破 2,000；收盤跌破站不回，恐落入歷史 17 次跌破 200 日線中較弱勢的 6 次劇本，甚至暗示明年 AI 基本面有超預期變化。</li>
+            <li>操作：7 成現金、2 成基本持股、1 成短打。短打挑百元以下、明年有新產能的 AI 股，在 50–70 元或跌停承接、抓約 7% 短差；高價跌深股用零股分批低接、有賺就跑。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>價格面接近便宜區，基本面還沒驗證完，所以「防禦做足、等 1 月法說與 CSP 展望水落石出，再大舉拉高持股」。</div>
+          <div class="src-links">
+            <a href="https://www.youtube.com/watch?v=fYtNgkqE0FI" target="_blank" rel="noopener">YouTube 節目 ↗</a>
+            <a href="https://www.businesstoday.com.tw/article/category/183008/post/202612110004/" target="_blank" rel="noopener">今周刊整理 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-12-07" data-cat="market alloc sector macro">
+        <div class="date-rail"><div><div class="d">12/7</div><div class="w">週一</div></div><div class="src">《下班經濟學》<br>第 814 集</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-defensive">態度：保守・逆勢小買</span><span class="tag">36,000 防線</span><span class="tag">7 成現金</span></div>
+          <h3>36,000 萬萬不能破；現金拉到 7 成，逆勢撿 4 檔</h3>
+          <ul>
+            <li>台股再失守 4 萬、盤中跌破 3 萬 9。他給兩個情境：快速站穩 40,000 且不再探 36,000，下跌可能是假警報；持續下探 36,000，代表實質利空、空頭仍是主軸。</li>
+            <li>公開配置：現金 70%、基本持股 20%（台積電與 ETF）、短線 10%，長期定期定額不動。</li>
+            <li>逆勢買進兩類股：70 元以下、2027 年有新產能的大眾控與敬鵬；以及從 15,000 跌到 7,000 的川湖、從 10,000 跌到 3,000 的穎崴，分批布局、有賺就跑，數量不多。</li>
+            <li>三大變數：黃仁勳國會質詢未結束、聯準會點陣圖（若指向明年利率 4.5%–4.75%，升息循環還沒結束）、美國 CCC 級垃圾債利差維持約 1,300 個基點之上。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>保守與逆勢買進並不矛盾——大部位等訊號，小部位在跌深處保持盤感。這是他「保守但不空手」的完整樣貌。</div>
+          <div class="src-links">
+            <a href="https://www.youtube.com/watch?v=ulbT6gPaSYo" target="_blank" rel="noopener">YouTube 節目 ↗</a>
+            <a href="https://www.storm.mg/article/11188928" target="_blank" rel="noopener">風傳媒整理 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-12-03" data-cat="sector alloc">
+        <div class="date-rail"><div><div class="d">12/3</div><div class="w">週四</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-active">態度：反彈中控風險</span><span class="tag">低軌衛星</span><span class="tag">主動式 ETF</span></div>
+          <h3>反彈最搶眼的是低軌衛星，但彈得兇是因為跌得兇</h3>
+          <ul>
+            <li>11/20 到 12/1 加權指數反彈 15.3%，低軌衛星供應鏈領漲：昇達科 +40.4%、穩懋 +40.9%，AI 的台光電 +47.7%、欣興 +45.4%。</li>
+            <li>含低軌衛星的主動式 ETF 00993A 同期漲 27.5%，遠勝 0050 的 15.9%；但它 10 月底到 11/20 先跌逾 3 成，反彈後仍比 10 月底少約 16%。</li>
+            <li>他的提醒：這類中小型題材股比重高的 ETF「油門踩得深、煞車也踩得重」，可當攻擊型配置，但別 All in、別買了放著不管。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>反彈族群確實有新主線（低軌衛星），但他看的是波動與部位，不是追漲——和 11/25 談 β 值是同一套邏輯。</div>
+          <div class="src-links">
+            <a href="https://www.setn.com/ampnews/1949046" target="_blank" rel="noopener">三立新聞報導 ↗</a>
+            <a href="https://news.ebc.net.tw/news/business/583727" target="_blank" rel="noopener">東森新聞報導 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-12-01" data-cat="tsmc market">
+        <div class="date-rail"><div><div class="d">12/1</div><div class="w">週二</div></div><div class="src">《聽，阮大哥的！》<br>直播</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-neutral">態度：歷史統計・不預測方向</span><span class="tag">台積電</span><span class="tag">200 日線</span></div>
+          <h3>台積電跌破 200 日線：17 次裡 11 次一年後大漲，但這次不一樣</h3>
+          <ul>
+            <li>自 2002 年以來台積電跌破 200 日均線僅 17 次，之後一年有 11 次上漲、中位數漲幅 28%；最慘的 2002 年網路泡沫隔年仍跌 28%。</li>
+            <li>關鍵差異：這次股價高於 20 個月均線 22% 以上才摔下來，他形容是「在衝刺當中摔倒」；過去類似案例（2004、2021、2025）一年後只有 1 次上漲，中位數跌 3.9%。</li>
+            <li>本次高點前一年漲幅 102%、月 MACD 在創新高時已縮減，都是 2002 年以來最極端的組合。</li>
+            <li>他明說這只是歷史經驗，不做股價方向判斷。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>統計上跌破 200 日線偏向買點，但「離長線成本越遠、爬起來越慢」——這是他後來把 2,000 元定為生死線的依據。</div>
+          <div class="src-links"><a href="https://www.storm.mg/article/11186797" target="_blank" rel="noopener">風傳媒報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-29" data-cat="tsmc market">
+        <div class="date-rail"><div><div class="d">11/29</div><div class="w">週日</div></div><div class="src">臉書發文<br>11/28–30 報導</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-cautious">態度：謹慎・看止血訊號</span><span class="tag">外資</span><span class="tag">台積電</span></div>
+          <h3>外資賣超 3.5 兆，近 9 成只賣台積電與 0050</h3>
+          <ul>
+            <li>截至 11/27 外資上市賣超 3.49 兆元創新高，其中台積電約 2.56 兆、0050 約 5,000 億，合計近 9 成；鴻海、聯電、富邦金反而獲買盤。</li>
+            <li>他的解讀：與其說外資逃離台股，不如說在減碼台積電——股價一度漲 67% 使持股權重超限，基金被動調節，「漲越多、越得賣」；10 月後兩個月就賣了 38 萬張、約 8,800 億。</li>
+            <li>三大止血訊號：外資賣超台積電張數收斂、新台幣止貶（今年已從 31.2 貶至 32.9）、台積電站回 200 日線 2,240 並守住 11/20 的 2,000 低點。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>賣壓是集中的、結構性的，不是全面撤退；但在三訊號同步改善前，不能判定調節結束。跌破 2,000 就要提防重演股災走勢。</div>
+          <div class="src-links">
+            <a href="https://finance.ftvnews.com.tw/news/detail/2026B30W0110" target="_blank" rel="noopener">民視財經報導 ↗</a>
+            <a href="https://www.taisounds.com/news/content/75/312585" target="_blank" rel="noopener">太報報導 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-25" data-cat="alloc sector">
+        <div class="date-rail"><div><div class="d">11/25</div><div class="w">週三</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-cautious">態度：降波動優先</span><span class="tag">高股息 ETF</span><span class="tag">股債搭配</span></div>
+          <h3>市值蒸發逾 50 兆，高配息 ETF 還撐得住嗎？</h3>
+          <ul>
+            <li>這波修正上市櫃市值合計少了逾 50 兆元。高股息 ETF 過去配得多，一部分靠賣股價差；股價往下、明年股利可能縮水，配息很難維持，「過去配得多，不代表未來還能配得一樣多」。</li>
+            <li>震盪中布局先看 β 值——跌的時候會跌多深；高 β 比重太高，大盤一跌資產就重摔。</li>
+            <li>他舉股債搭配為例：00981T 約 7 成投資級公司債＋3 成大型權值股，10/1–11/19 跌 3.78%，同期 0050 跌 20.11%；但配息率不是保證，債券也有自己的風險。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>他的核心句是「睡得著覺才是一切的根本」——先把波動降到可控，才抱得住部位。這也是後來 7 成現金配置的雛形。</div>
+          <div class="src-links"><a href="https://inews.setn.com/news/1944936" target="_blank" rel="noopener">三立 iNEWS 報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-23" data-cat="market alloc macro">
+        <div class="date-rail"><div><div class="d">11/23</div><div class="w">週一</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-defensive">態度：極保守・現金為王</span><span class="tag">流動性</span></div>
+          <h3>「基本面現在一文不值」：全球套現，先活下去</h3>
+          <ul>
+            <li>台股從 4 萬 8 千點跌破 3 萬 6 千點、累計跌約 25%；輝達從 10/6 高點 243.37 美元跌到 124.5 美元、跌幅 48%，費半 11/20 單日重挫 11%。</li>
+            <li>連黃金、白銀、銅都被猛烈拋售（黃金單週跌 9.4%），只剩美債 ETF 是暫時避風港——這是流動性套現，不是基本面定價。</li>
+            <li>他的原話大意：市場不顧一切賣出風險性資產，基本面、價值面現在一文不值；等風暴過去，活下去的人才能收拾殘局、撿到鑽石。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>這是他態度最保守的一天。無差別拋售階段談便宜沒有意義，順序是先保命、再撿便宜。</div>
+          <div class="src-links"><a href="https://finance.ettoday.net/news/3276783" target="_blank" rel="noopener">ETtoday 財經雲報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-19" data-cat="macro">
+        <div class="date-rail"><div><div class="d">11/19</div><div class="w">週四</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-cautious">態度：謹慎</span><span class="tag">聯準會</span><span class="tag">AI 借貸風險</span></div>
+          <h3>聯準會會議紀錄真正的焦點：AI 投資的兩大隱憂</h3>
+          <ul>
+            <li>10 月會議以 10 比 2 按兵不動，但幾乎所有官員認為接下來還要升息；他解讀為先停下來看，不代表不升了。</li>
+            <li>隱憂一：AI 資料中心需求推升電子零組件與科技產品價格，漲價擴散，官員擔心變成長期通膨。</li>
+            <li>隱憂二：AI 公司借錢快、且多用長期租約與互相投資等表外方式，複雜不透明；AI 賺錢速度不如預期，損失可能被放大。</li>
+            <li>大型科技公司資金雄厚受升息衝擊有限，真正要留意的是靠借錢擴張、財務吃緊的企業。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>這條線後來一路延伸到 12 月的 CCC 垃圾債利差與 AI 信用風險（CDS）警告，是他看明年上半年未爆彈的源頭。</div>
+          <div class="src-links"><a href="https://www.storm.mg/article/11183188" target="_blank" rel="noopener">風傳媒報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-17" data-cat="macro sector market">
+        <div class="date-rail"><div><div class="d">11/17</div><div class="w">週二</div></div><div class="src">《聽，阮大哥的！》</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-neutral">態度：數據拆解・未轉空基本面</span><span class="tag">輝達</span><span class="tag">殺估值</span></div>
+          <h3>黃仁勳事件後，市場只是「換標的」，不是下修 AI 獲利</h3>
+          <ul>
+            <li>他用三個假說拆解跌勢：10/16–11/13 硬體股價中位數跌 11.2%，但 2027 年盈餘預估反而上調 5.9%，本益比被壓縮 16.4%；盈餘修正與股價相關係數只有 0.07。</li>
+            <li>黃仁勳事件當週，分析師幾乎沒調整輝達盈餘預估，輝達跌 12.7% 純粹是本益比壓縮；替代者超微、博通本益比各擴張約 18%，溢價被轉移過去。</li>
+            <li>跌最兇的是記憶體與伺服器（約 -18%、本益比壓縮逾 3 成），但盈餘預估同樣被上修 12%。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>一個月前他的診斷是「殺估值、非殺獲利」，所以還沒全面轉空；後來價格跌勢擴大成流動性套現，態度才一步步轉向防禦。對照 12/10「便宜與否看明年 EPS」正好接上。</div>
+          <div class="src-links"><a href="https://www.storm.mg/article/11182399" target="_blank" rel="noopener">風傳媒報導 ↗</a></div>
+        </div>
+      </article>
+
+      <article class="entry" data-date="2026-11-14" data-cat="macro">
+        <div class="date-rail"><div><div class="d">11/14</div><div class="w">週六</div></div><div class="src">臉書發文</div></div>
+        <div class="entry-body">
+          <div class="tags"><span class="tag stance stance-cautious">態度：謹慎</span><span class="tag">聯準會</span><span class="tag">點陣圖</span></div>
+          <h3>12 月升息成定局，但重點不是升幾碼</h3>
+          <ul>
+            <li>10 月 CPI 高於預期、官員鷹派，市場把 12 月升息定價到 100%（升 2 碼機率約 10%–13%），2 年期美債殖利率單週跳升 35.2 個基點。</li>
+            <li>他的歷史統計：決定股市反應的從來不是單次升息幅度，而是政策路徑終點；1994 年以來 7 次 12 月升息，最糟的 2018 與 2022 年共同點都是點陣圖比市場預期更鷹。</li>
+            <li>若升 2 碼但點陣圖顯示是終點，股市可能先跌後漲；若只升 1 碼但點陣圖指向 2027 年再升多次，才是真正利空。</li>
+          </ul>
+          <div class="meaning"><b>趨勢判讀：</b>後續發展驗證了他的框架：12/9 只升 1 碼，但點陣圖指向 2027 年再升 2–3 次——正是他說的「真正利空」組合。</div>
+          <div class="src-links"><a href="https://www.storm.mg/article/11181493" target="_blank" rel="noopener">風傳媒報導 ↗</a></div>
+        </div>
+      </article>
+
+    </div>
+    <div class="empty" id="empty">沒有符合的觀點，換個關鍵字或主題試試。</div>
+  </section>
+
+  <section class="block">
+    <h2>台積電：他怎麼看這條生死線</h2>
+    <p class="sub">台積電是他這一個月談最多次的單一個股，邏輯分三層：歷史統計、外資賣壓、2,000 元防守。</p>
+    <div class="cards3">
+      <div class="mini">
+        <div class="big">17 次</div>
+        <h3>跌破 200 日線的歷史</h3>
+        <p>2002 年以來僅 17 次，之後一年 11 次上漲、中位數 +28%。但這次離 20 個月均線逾 22% 才摔，類似案例中位數反而 -3.9%——統計偏多、型態偏弱，所以他不預測方向，只設防守線。</p>
+      </div>
+      <div class="mini">
+        <div class="big">2.6 兆</div>
+        <h3>外資賣超集中在它身上</h3>
+        <p>今年外資賣超台股逾 3.5 兆元，台積電就占約 2.6 兆、0050 約 5,000 億，兩檔近 9 成。他認為主因是漲多後持股權重超限的被動調節，不是全面撤出台股。</p>
+      </div>
+      <div class="mini">
+        <div class="big">2,000 元</div>
+        <h3>假跌破與真轉弱的分界</h3>
+        <p>守住 2,000 與 200 日線，大跌只是假警報；收盤跌破又站不回，恐走入較弱勢劇本，暗示明年 AI 基本面可能有超預期變化。12/11 盤中正好觸及 2,000、收 2,010。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>接下來盯什麼</h2>
+    <p class="sub">每個交易日晚上檢查他的新節目與發文，平常默默更新進這條時間軸；出現下面這些重大變化，才會通知你。</p>
+    <div class="watch">
+      <div class="mini">
+        <h3>重大變化通知門檻</h3>
+        <ul class="alert-list">
+          <li>現金比例從 7 成明顯下降，或開始大舉買進、拉高中長期持股</li>
+          <li>多空態度翻轉：從長期抗戰改口看多，或進一步轉空</li>
+          <li>36,000 點或台積電 2,000 元關鍵價位改口、或實際失守</li>
+          <li>明年 1 月法說會後，他對加碼時點的定調改變</li>
+        </ul>
+      </div>
+      <div class="mini">
+        <h3>他點名的風險清單</h3>
+        <ul>
+          <li><b>AI 信用風險：</b>相關企業 CDS 成本攀升、CCC 級垃圾債利差約 1,300 個基點之上，恐成明年上半年未爆彈。</li>
+          <li><b>升息路徑：</b>點陣圖指向 2027 年再升 2–3 次，全球主要央行進入升息循環。</li>
+          <li><b>輝達不確定性：</b>國會質詢、出貨審查與多起調查未結束。</li>
+          <li><b>獲利下修：</b>2027 年 EPS 成長若從 30% 下修，13 倍本益比就不再便宜。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本頁整理阮慕驊 2026 年 11 月 14 日至 12 月 11 日在公開節目、直播與臉書發文中的觀點，內容為公開報導的摘要與歸納，非投資建議；文中個股與 ETF 為他當時提及或持有的標的，不代表適合任何人的操作。盤勢數字以各來源報導當下為準。</p>
+    <p>主要來源：風傳媒《下班經濟學》、今周刊、旺得富理財網、東森財經、三立新聞、民視財經、ETtoday 財經雲、太報，以及《下班經濟學》《鈔錢部署》YouTube 節目（連結見各時間軸條目）。整理至 2026 年 12 月 12 日。</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var list = document.getElementById('timelineList');
+  var entries = Array.prototype.slice.call(list.querySelectorAll('.entry'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var search = document.getElementById('search');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var orderBtn = document.getElementById('orderBtn');
+  var filter = 'all';
+  var newestFirst = true;
+
+  function apply(){
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    entries.forEach(function(e){
+      var cats = (e.getAttribute('data-cat') || '').split(' ');
+      var okCat = filter === 'all' || cats.indexOf(filter) !== -1;
+      var okText = !q || e.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okCat && okText;
+      e.hidden = !show;
+      if (show) shown++;
+    });
+    count.textContent = '共 ' + shown + ' 條觀點';
+    empty.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      filter = chip.getAttribute('data-filter');
+      apply();
+    });
+  });
+
+  search.addEventListener('input', apply);
+
+  orderBtn.addEventListener('click', function(){
+    newestFirst = !newestFirst;
+    var sorted = entries.slice().sort(function(a,b){
+      var da = a.getAttribute('data-date'), db = b.getAttribute('data-date');
+      if (da === db) return 0;
+      return newestFirst ? (da < db ? 1 : -1) : (da < db ? -1 : 1);
+    });
+    sorted.forEach(function(e){ list.appendChild(e); });
+    orderBtn.textContent = newestFirst ? '改看時間順序' : '改看最新優先';
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

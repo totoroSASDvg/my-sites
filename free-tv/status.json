@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": {
+    "https://www.ofiii.com": {
+      "ok": true
+    },
+    "https://video.friday.tw": {
+      "ok": true
+    },
+    "https://www.viki.com": {
+      "ok": true
+    },
+    "https://www.youtube.com/results?search_query=live+news": {
+      "ok": true
+    },
+    "https://tvatlas.app": {
+      "ok": true
+    },
+    "https://tvexplorer.live": {
+      "ok": true
+    },
+    "https://famelack.com": {
+      "ok": true
+    },
+    "https://pluto.tv": {
+      "ok": true
+    },
+    "https://tubitv.com": {
+      "ok": true
+    },
+    "https://www.plex.tv": {
+      "ok": true
+    },
+    "https://www.sling.com/freestream": {
+      "ok": true
+    },
+    "https://play.xumo.com": {
+      "ok": true
+    },
+    "https://therokuchannel.com": {
+      "ok": true
+    }
+  }
+}

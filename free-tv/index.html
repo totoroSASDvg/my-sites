@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費看電視｜全世界免費電視網站彙整</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#0f1220;color:#eef}
+header{padding:32px 20px 8px;max-width:960px;margin:auto}
+h1{margin:0 0 8px;font-size:28px}
+.sub{color:#aab}
+main{max-width:960px;margin:auto;padding:12px 20px 48px}
+h2{margin:32px 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:#1a1f36;border:1px solid #2a3157;border-radius:14px;padding:16px}
+.card a{color:#8ecbff;text-decoration:none;font-size:18px;font-weight:700}
+.card p{color:#c6cbe6;margin:8px 0 0;line-height:1.5}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin-top:10px;margin-right:6px}
+.free{background:#123d2a;color:#7be2ae}
+.vpn{background:#3d2f12;color:#ffd27b}
+.ok{background:#12304d;color:#8ecbff}
+footer{max-width:960px;margin:auto;padding:0 20px 40px;color:#889}
+input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2a3157;background:#141936;color:#eef;font-size:16px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<header>
+<h1>📺 免費看電視</h1>
+<p class="sub">全世界合法免費電視網站彙整 · 靠廣告營運 · 每週自動檢查連結是否還活著</p>
+<input id="q" type="search" placeholder="搜尋網站名稱或關鍵字…">
+</header>
+<main id="app">載入中…</main>
+<footer id="foot"></footer>
+<script>
+let DATA=null, STATUS={};
+async function load(){
+  DATA=await (await fetch('sites.json')).json();
+  try{ STATUS=await (await fetch('status.json')).json(); }catch(e){}
+  render('');
+  document.getElementById('foot').textContent='資料更新：'+DATA.updated_at+'｜連結檢查：'+(STATUS.checked_at||'尚未檢查');
+}
+function render(q){
+  const app=document.getElementById('app'); app.innerHTML='';
+  for(const cat of DATA.categories){
+    const sites=cat.sites.filter(s=>(s.name+s.desc).toLowerCase().includes(q.toLowerCase()));
+    if(!sites.length) continue;
+    const h=document.createElement('h2'); h.textContent=cat.name; app.appendChild(h);
+    const g=document.createElement('div'); g.className='grid';
+    for(const s of sites){
+      const st=STATUS.sites&&STATUS.sites[s.url];
+      const d=document.createElement('div'); d.className='card';
+      d.innerHTML='<a href="'+s.url+'" target="_blank" rel="noopener">'+s.name+'</a><p>'+s.desc+'</p>'
+        +'<span class="tag free">免費</span>'
+        +(s.vpn?'<span class="tag vpn">需 VPN</span>':'')
+        +(st?'<span class="tag ok">'+(st.ok?'✓ 連結正常':'⚠ 連結異常')+'</span>':'');
+      g.appendChild(d);
+    }
+    app.appendChild(g);
+  }
+  if(!app.children.length) app.textContent='找不到符合的網站';
+}
+document.getElementById('q').addEventListener('input',e=>render(e.target.value));
+load();
+</script>
+</body>
+</html>
