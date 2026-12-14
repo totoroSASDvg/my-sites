@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股盤勢（GitHub 版）</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#0f1220;color:#eef}
+main{max-width:760px;margin:auto;padding:28px 18px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:#9aa3c7;font-size:14px;margin-bottom:18px}
+.card{background:#1a1f36;border:1px solid #2a3157;border-radius:14px;padding:16px 18px;margin:12px 0}
+.big{font-size:42px;font-weight:700;line-height:1.1}
+.up{color:#ff6b6b}.down{color:#4ade80}.muted{color:#9aa3c7}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #262c4d;font-size:16px}
+.row:last-child{border-bottom:none}
+h2{font-size:18px;margin:0 0 8px;color:#8ecbff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid #262c4d;text-align:left}
+.sig{color:#c6cbe6;font-size:13px}
+footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<h1>📊 台股盤勢</h1>
+<div class="sub">GitHub 版每小時自動更新；即時版（盤中 10 秒）在 Muse 小工具。</div>
+<div id="app" class="muted">載入中…</div>
+<footer id="foot"></footer>
+</main>
+<script>
+// 關鍵價位（公開盤勢判讀，可自行修改）
+const LEVELS = [
+  {v:40146,label:"年線附近"},{v:39424,label:"月線（20日）附近"},
+  {v:38438,label:"5日線附近（12/11）"},{v:37759,label:"跳空缺口上緣"},
+  {v:36744,label:"12/11 低點"},{v:36000,label:"前波低點區"},
+  {v:35500,label:"雙底考驗"},{v:35400,label:"跌破轉弱"}
+];
+const fmt=(n,d=0)=>n==null?"—":Number(n).toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=n=>n==null?"muted":n>0?"up":n<0?"down":"muted";
+const sign=n=>n==null?"—":(n>0?"+":"")+fmt(n,2);
+const yi=n=>n==null?"—":(n>0?"買超 ":"賣超 ")+fmt(Math.abs(n)/1e8,1)+" 億";
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+  const t=d.taiex||{}, o=d.otc||{}, s=d.tsmc||{}, e=d.etf0050||{};
+  const sorted=[...LEVELS].sort((a,b)=>b.v-a.v);
+  const above=sorted.filter(l=>t.price!=null&&l.v>t.price).pop();
+  const below=sorted.find(l=>t.price!=null&&l.v<t.price);
+  const ma=(m,p)=>!m?"—":`5日 ${fmt(m.ma5)}／20日 ${fmt(m.ma20)}／60日 ${fmt(m.ma60)}`+
+    (p!=null&&m.ma20!=null?`（${p>=m.ma20?"站上":"在"}月線${p>=m.ma20?"":"之下"}）`:"");
+  const b=d.breadth||{};
+  const up=b["上漲(漲停)"], dn=b["下跌(跌停)"];
+  let picks="";
+  if(d.screen&&d.screen.picks&&d.screen.picks.length){
+    picks=`<div class="card"><h2>技籌選股觀察（簡化版，${d.screen.as_of}）</h2><table>
+      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr>`+
+      d.screen.picks.map(p=>`<tr><td>${p.name} ${p.code}</td><td>${p.score}</td><td>${fmt(p.close,2)}</td>
+        <td class="sig">${p.signals.join("、")}；投信5日 ${fmt(p.trust_lots_5d)} 張</td></tr>`).join("")+
+      `</table><div class="sig" style="margin-top:8px">${d.screen.note}</div></div>`;
+  }else{
+    picks=`<div class="card"><h2>技籌選股觀察</h2><div class="muted">選股名單在 Muse 版更新。</div></div>`;
+  }
+  document.getElementById("app").innerHTML=`
+  <div class="card">
+    <div class="muted">加權指數</div>
+    <div class="big">${fmt(t.price,2)}</div>
+    <div class="${cls(t.change)}" style="font-size:18px">${sign(t.change)}（${sign(t.change_pct)}%）</div>
+    <div class="row"><span>上方關卡</span><span>${above?fmt(above.v)+" "+above.label+"，差 "+fmt(above.v-t.price)+" 點":"—"}</span></div>
+    <div class="row"><span>下方關卡</span><span>${below?fmt(below.v)+" "+below.label+"，守 +" + fmt(t.price-below.v)+" 點":"—"}</span></div>
+    <div class="row"><span>均線</span><span>${ma(d.taiex_ma,t.price)}</span></div>
+    <div class="row"><span>櫃買指數</span><span class="${cls(o.change)}">${fmt(o.price,2)}（${sign(o.change_pct)}%）</span></div>
+    <div class="row"><span>漲跌家數</span><span>${up?`上漲 ${fmt(up.count)}（漲停 ${up.limit}）`:"—"}／${dn?`下跌 ${fmt(dn.count)}（跌停 ${dn.limit}）`:"—"}</span></div>
+    <div class="row"><span>成交金額</span><span>${d.turnover?fmt(d.turnover/1e8)+" 億":"—"}</span></div>
+  </div>
+  <div class="card"><h2>權值股</h2>
+    <div class="row"><span>台積電 2330</span><span class="${cls(s.change)}">${fmt(s.price)}（${sign(s.change_pct)}%）</span></div>
+    <div class="row"><span>台積電均線</span><span>${ma(d.tsmc_ma,s.price)}</span></div>
+    <div class="row"><span>0050</span><span class="${cls(e.change)}">${fmt(e.price,2)}（${sign(e.change_pct)}%）</span></div>
+  </div>
+  <div class="card"><h2>三大法人（${d.institutions_date||"—"}）</h2>
+    <div class="row"><span>外資</span><span class="${cls(d.institutions?.foreign)}">${yi(d.institutions?.foreign)}</span></div>
+    <div class="row"><span>投信</span><span class="${cls(d.institutions?.trust)}">${yi(d.institutions?.trust)}</span></div>
+    <div class="row"><span>自營商</span><span class="${cls(d.institutions?.dealer)}">${yi(d.institutions?.dealer)}</span></div>
+  </div>
+  ${picks}`;
+  document.getElementById("foot").textContent=
+    `資料更新：${d.updated_at}（Asia/Taipei）。來源：${d.source}。關鍵價位為公開盤勢判讀，非預測、非投資建議。`;
+}).catch(()=>{document.getElementById("app").textContent="資料載入失敗，稍後再試。";});
+</script>
+</body>
+</html>

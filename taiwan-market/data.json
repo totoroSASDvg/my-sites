@@ -1,0 +1,242 @@
+{
+ "updated_at": "2026-12-14 21:06:11",
+ "timezone": "Asia/Taipei",
+ "source": "臺灣證券交易所公開資料（mis.twse.com.tw / twse.com.tw），均線由 Yahoo 日線計算",
+ "taiex": {
+  "name": "發行量加權股價指數",
+  "price": 37028.17,
+  "prev_close": 36814.39,
+  "change": 213.78,
+  "change_pct": 0.58,
+  "open": 37321.96,
+  "high": 37811.58,
+  "low": 36908.37,
+  "date": "20261214",
+  "time": "13:33:00"
+ },
+ "otc": {
+  "name": "櫃買指數",
+  "price": 286.98,
+  "prev_close": 290.7,
+  "change": -3.72,
+  "change_pct": -1.28,
+  "open": 291.55,
+  "high": 294.94,
+  "low": 286.63,
+  "date": "20261214",
+  "time": "13:33:00"
+ },
+ "tsmc": {
+  "name": "台積電",
+  "price": 2050.0,
+  "prev_close": 2010.0,
+  "change": 40.0,
+  "change_pct": 1.99,
+  "open": 2045.0,
+  "high": 2080.0,
+  "low": 2030.0,
+  "date": "20261214",
+  "time": "13:30:00"
+ },
+ "etf0050": {
+  "name": "元大台灣50",
+  "price": 87.05,
+  "prev_close": 86.15,
+  "change": 0.9,
+  "change_pct": 1.04,
+  "open": 87.7,
+  "high": 88.7,
+  "low": 86.75,
+  "date": "20261214",
+  "time": "13:30:00"
+ },
+ "institutions": {
+  "foreign": 24907277963.0,
+  "trust": -2083249737.0,
+  "dealer": 154847357.0,
+  "total": 22978875583.0
+ },
+ "institutions_date": "2026-12-14",
+ "breadth": {
+  "上漲(漲停)": {
+   "count": 354,
+   "limit": 11
+  },
+  "下跌(跌停)": {
+   "count": 656,
+   "limit": 2
+  }
+ },
+ "turnover": 563684632756.0,
+ "breadth_date": "2026-12-14",
+ "taiex_ma": {
+  "ma5": 38066.56,
+  "ma20": 39223.7,
+  "ma60": 43867.62,
+  "last_close": 37028.171875
+ },
+ "tsmc_ma": {
+  "ma5": 2084.0,
+  "ma20": 2159.25,
+  "ma60": 2328.5,
+  "last_close": 2050.0
+ },
+ "screen": {
+  "as_of": "2026-12-14",
+  "days": 5,
+  "picks": [
+   {
+    "code": "2412",
+    "name": "中華電",
+    "score": 100,
+    "close": 169.0,
+    "signals": [
+     "投信近5日買超4天",
+     "投信連買4天（認養）",
+     "土洋同買4天"
+    ],
+    "trust_lots_5d": 3808,
+    "foreign_lots_5d": 18533
+   },
+   {
+    "code": "2883",
+    "name": "凱基金",
+    "score": 100,
+    "close": 27.9,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 22534,
+    "foreign_lots_5d": -38150
+   },
+   {
+    "code": "3661",
+    "name": "世芯-KY",
+    "score": 100,
+    "close": 4040.0,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買4天"
+    ],
+    "trust_lots_5d": 810,
+    "foreign_lots_5d": 805
+   },
+   {
+    "code": "2892",
+    "name": "第一金",
+    "score": 100,
+    "close": 35.5,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 77358,
+    "foreign_lots_5d": -65342
+   },
+   {
+    "code": "2395",
+    "name": "研華",
+    "score": 100,
+    "close": 676.0,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買3天"
+    ],
+    "trust_lots_5d": 2356,
+    "foreign_lots_5d": -1542
+   },
+   {
+    "code": "2881",
+    "name": "富邦金",
+    "score": 100,
+    "close": 120.5,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 15295,
+    "foreign_lots_5d": -23556
+   },
+   {
+    "code": "2474",
+    "name": "可成",
+    "score": 100,
+    "close": 200.5,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買3天"
+    ],
+    "trust_lots_5d": 1096,
+    "foreign_lots_5d": 7
+   },
+   {
+    "code": "3653",
+    "name": "健策",
+    "score": 99,
+    "close": 5025.0,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買2天"
+    ],
+    "trust_lots_5d": 1255,
+    "foreign_lots_5d": -678
+   },
+   {
+    "code": "2886",
+    "name": "兆豐金",
+    "score": 99,
+    "close": 47.1,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 9511,
+    "foreign_lots_5d": -18917
+   },
+   {
+    "code": "2049",
+    "name": "上銀",
+    "score": 98,
+    "close": 284.0,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買2天"
+    ],
+    "trust_lots_5d": 803,
+    "foreign_lots_5d": -2319
+   },
+   {
+    "code": "1319",
+    "name": "東陽",
+    "score": 97,
+    "close": 68.7,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）",
+     "土洋同買2天"
+    ],
+    "trust_lots_5d": 316,
+    "foreign_lots_5d": -288
+   },
+   {
+    "code": "2603",
+    "name": "長榮",
+    "score": 97,
+    "close": 251.5,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 4556,
+    "foreign_lots_5d": -7229
+   }
+  ],
+  "note": "簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。"
+ }
+}
