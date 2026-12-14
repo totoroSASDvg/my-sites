@@ -59,6 +59,15 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
   }else{
     picks=`<div class="card"><h2>技籌選股觀察</h2><div class="muted">選股名單在 Muse 版更新。</div></div>`;
   }
+  let shorts="";
+  if(d.short_screen&&d.short_screen.picks&&d.short_screen.picks.length){
+    shorts=`<div class="card"><h2>空方觀察（技籌反向，${d.short_screen.as_of}）</h2>
+      <div class="sig" style="margin-bottom:8px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div><table>
+      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr>`+
+      d.short_screen.picks.map(p=>`<tr><td>${p.name} ${p.code}</td><td>${p.score}</td><td>${fmt(p.close,2)}</td>
+        <td class="sig">${p.signals.join("、")}；投信5日 ${fmt(p.trust_lots_5d)} 張</td></tr>`).join("")+
+      `</table><div class="sig" style="margin-top:8px">${d.short_screen.note}</div></div>`;
+  }
   document.getElementById("app").innerHTML=`
   <div class="card">
     <div class="muted">加權指數</div>
@@ -81,7 +90,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
     <div class="row"><span>投信</span><span class="${cls(d.institutions?.trust)}">${yi(d.institutions?.trust)}</span></div>
     <div class="row"><span>自營商</span><span class="${cls(d.institutions?.dealer)}">${yi(d.institutions?.dealer)}</span></div>
   </div>
-  ${picks}`;
+  ${picks}
+  ${shorts}`;
   document.getElementById("foot").textContent=
     `資料更新：${d.updated_at}（Asia/Taipei）。來源：${d.source}。關鍵價位為公開盤勢判讀，非預測、非投資建議。`;
 }).catch(()=>{document.getElementById("app").textContent="資料載入失敗，稍後再試。";});
