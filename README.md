@@ -5,4 +5,6 @@
 - `wu-liao-zhan/` 🎓 無聊詹 93 集教學整理
 - `flights-hotels/` ✈️ 便宜機票住宿搜尋
 
+- `taiwan-market/` 📊 台股盤勢：指數、法人動向、技籌選股觀察，盤中每小時自動更新
+
 GitHub Pages 部署，流量走 GitHub。
