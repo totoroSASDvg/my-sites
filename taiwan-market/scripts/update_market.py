@@ -291,6 +291,42 @@ def inst_rankings(ds, prices):
             "trust_buy": rank("trust_yi", True), "trust_sell": rank("trust_yi", False)}
 
 
+def divergence(ds, prices):
+    """土洋對作：外資與投信方向相反的個股。金額以張數×收盤價估算（億），
+    以雙方金額較小者（對作強度）排序，各取前 8。"""
+    d = get_json(f"https://www.twse.com.tw/rwd/zh/fund/T86?date={ds}&selectType=ALLBUT0999&response=json")
+    if d.get("stat") != "OK" or not d.get("data"):
+        return None
+    fb_ts, fs_tb = [], []
+    for r in d["data"]:
+        code = r[0].strip()
+        if code.startswith("00") or not code[:1].isdigit():
+            continue
+        p = (prices or {}).get(code, {})
+        close = p.get("close")
+        if not close:
+            continue
+        f_shares = (num(r[4]) or 0) + (num(r[7]) or 0)  # 外資及陸資＋外資自營商
+        t_shares = num(r[10]) or 0
+        if f_shares == 0 or t_shares == 0 or (f_shares > 0) == (t_shares > 0):
+            continue
+        row = {"code": code, "name": r[1].strip(), "close": close,
+               "change_pct": p.get("change_pct"),
+               "foreign_yi": round(f_shares * close / 1e8, 1),
+               "trust_yi": round(t_shares * close / 1e8, 1),
+               "foreign_lots": round(f_shares / 1000),
+               "trust_lots": round(t_shares / 1000)}
+        row["strength_yi"] = round(min(abs(row["foreign_yi"]), abs(row["trust_yi"])), 1)
+        (fb_ts if f_shares > 0 else fs_tb).append(row)
+    for rows in (fb_ts, fs_tb):
+        rows.sort(key=lambda x: -x["strength_yi"])
+    return {"date": f"{ds[:4]}-{ds[4:6]}-{ds[6:]}",
+            "foreign_buy_trust_sell": fb_ts[:8],
+            "foreign_sell_trust_buy": fs_tb[:8],
+            "note": "證交所三大法人買賣超日報（T86）；外資含外資自營商，金額以張數×收盤價估算，"
+                    "以雙方金額較小者排序。投信賣超可能含 ETF 贖回被動賣壓，非全屬主動棄養。"}
+
+
 def turnover_ranking(prices):
     rows = [{"code": c, "name": v["name"], "close": v.get("close"),
              "change_pct": v.get("change_pct"), "amount_yi": round(v["amount"] / 1e8, 1)}
@@ -372,6 +408,51 @@ def yahoo_mas(symbol):
     return {"ma5": ma(5), "ma20": ma(20), "ma60": ma(60), "last_close": closes[-1] if closes else None}
 
 
+def yahoo_bars(symbol, days=60):
+    """Yahoo 日線 OHLC＋5/20/60 日均線，取最近 days 個交易日。"""
+    url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+           + urllib.parse.quote(symbol) + "?range=6mo&interval=1d")
+    d = get_json(url)
+    res = d["chart"]["result"][0]
+    ts = res["timestamp"]
+    q = res["indicators"]["quote"][0]
+    bars = []
+    for i, t in enumerate(ts):
+        if q["close"][i] is None:
+            continue
+        bars.append({"date": datetime.fromtimestamp(t, TPE).strftime("%Y-%m-%d"),
+                     "open": q["open"][i], "high": q["high"][i],
+                     "low": q["low"][i], "close": q["close"][i]})
+    closes = [b["close"] for b in bars]
+    for i, b in enumerate(bars):
+        for n in (5, 20, 60):
+            b[f"ma{n}"] = round(sum(closes[i - n + 1:i + 1]) / n, 2) if i + 1 >= n else None
+        for k in ("open", "high", "low", "close"):
+            b[k] = round(b[k], 2) if b[k] is not None else None
+    return bars[-days:]
+
+
+def tech():
+    out = {"note": "日線與均線由 Yahoo Finance 日線計算（^TWII、2330.TW）；"
+                   "關鍵關卡為公開盤勢判讀價位，非預測。"}
+    for key, sym, name, levels in [
+            ("taiex", "^TWII", "加權指數",
+             [{"value": 37759, "label": "跳空缺口上緣"},
+              {"value": 36744, "label": "12/11 低點"},
+              {"value": 36000, "label": "前波低點區"}]),
+            ("tsmc", "2330.TW", "台積電 2330",
+             [{"value": 2102, "label": "5日線附近（12/11）"},
+              {"value": 2000, "label": "整數關卡"}])]:
+        try:
+            bars = yahoo_bars(sym)
+        except Exception:
+            bars = None
+        out[key] = {"name": name, "bars": bars, "levels": levels} if bars else None
+    if out["taiex"]:
+        out["date"] = out["taiex"]["bars"][-1]["date"]
+    return out if (out["taiex"] or out["tsmc"]) else None
+
+
 def main():
     now = datetime.now(TPE)
     data = {"updated_at": now.strftime("%Y-%m-%d %H:%M:%S"), "timezone": "Asia/Taipei",
@@ -408,6 +489,15 @@ def main():
         data["money_flow"] = money_flow(fds, bp["prices"] if bp else {}) if fds else None
     except Exception:
         data["money_flow"] = None
+    try:
+        fds = ds2 or ds
+        data["divergence"] = divergence(fds, bp["prices"] if bp else {}) if fds else None
+    except Exception:
+        data["divergence"] = None
+    try:
+        data["tech"] = tech()
+    except Exception:
+        data["tech"] = None
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print("wrote", OUT, data["updated_at"],
