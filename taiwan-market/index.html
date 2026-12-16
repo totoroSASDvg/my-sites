@@ -27,8 +27,70 @@ footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
 <main>
 <h1>📊 台股盤勢</h1>
 <div class="sub">GitHub 版資料由更新程式抓取證交所／期交所公開資料；即時版（盤中 10 秒）在 Muse 小工具。</div>
-<div id="app" class="muted">載入中…</div>
-<footer id="foot"></footer>
+<div id="app">
+  <div class="card">
+    <div class="muted">加權指數</div>
+    <div class="big">36,866.52</div>
+    <div class="up" style="font-size:18px">+764.46（+2.12%）</div>
+    <div class="row"><span>上方關卡</span><span>37,759 跳空缺口上緣，差 892 點</span></div>
+    <div class="row"><span>下方關卡</span><span>36,744 12/11 低點，守 +123 點</span></div>
+    <div class="row"><span>均線</span><span>5日 37,645／20日 39,062／60日 43,724（在月線之下）</span></div>
+    <div class="row"><span>櫃買指數</span><span class="up">290.92（+3.62%）</span></div>
+    <div class="row"><span>漲跌家數</span><span>上漲 715（漲停 30）／下跌 281（跌停 0）</span></div>
+    <div class="row"><span>成交金額</span><span>7,768 億</span></div>
+  </div>
+  <div class="card"><h2>權值股</h2>
+    <div class="row"><span>台積電 2330</span><span class="up">2,020（+1.00%）</span></div>
+    <div class="row"><span>台積電均線</span><span>5日 2,038／20日 2,143／60日 2,315（在月線之下）</span></div>
+    <div class="row"><span>0050</span><span class="up">86.50（+1.76%）</span></div>
+  </div>
+  <div class="card"><h2>三大法人（2026-12-16）</h2>
+    <div class="row"><span>外資</span><span class="up">買超 0.6 億</span></div>
+    <div class="row"><span>投信</span><span class="up">買超 9.2 億</span></div>
+    <div class="row"><span>自營商</span><span class="up">買超 33.7 億</span></div>
+  </div>
+  <div class="card"><h2>今天資金往哪裡走（2026-12-16）</h2>
+      <h3>類股漲跌幅（資金流入／流出）</h3><div class="grid"><div><div class="row"><span>電子零組件</span><span class="up">+4.79%</span></div><div class="row"><span>電子通路</span><span class="up">+4.71%</span></div><div class="row"><span>光電</span><span class="up">+4.55%</span></div><div class="row"><span>電腦及週邊設備</span><span class="up">+4.51%</span></div><div class="row"><span>電機機械</span><span class="up">+3.84%</span></div><div class="row"><span>塑膠</span><span class="up">+3.81%</span></div><div class="row"><span>電器電纜</span><span class="up">+2.58%</span></div><div class="row"><span>綠能環保</span><span class="up">+2.54%</span></div></div><div><div class="row"><span>玻璃陶瓷</span><span class="down">-1.21%</span></div><div class="row"><span>航運</span><span class="down">-1.00%</span></div><div class="row"><span>食品</span><span class="down">-0.84%</span></div><div class="row"><span>貿易百貨</span><span class="down">-0.77%</span></div><div class="row"><span>運動休閒</span><span class="down">-0.64%</span></div></div></div>
+      <h3>外資買超前段（估算金額）</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>鴻海 2317</td><td class="up">+25.8 億</td><td>12,154 張</td></tr><tr><td>瑞昱 2379</td><td class="up">+20.2 億</td><td>3,024 張</td></tr><tr><td>貿聯-KY 3665</td><td class="up">+18.0 億</td><td>1,428 張</td></tr><tr><td>景碩 3189</td><td class="up">+17.1 億</td><td>4,210 張</td></tr><tr><td>台達電 2308</td><td class="up">+17.0 億</td><td>1,755 張</td></tr><tr><td>中信金 2891</td><td class="up">+15.4 億</td><td>28,269 張</td></tr><tr><td>聯電 2303</td><td class="up">+14.6 億</td><td>17,684 張</td></tr><tr><td>聯發科 2454</td><td class="up">+13.4 億</td><td>381 張</td></tr></table>
+      <h3>外資賣超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>台積電 2330</td><td class="down">-65.2 億</td><td>-3,230 張</td></tr><tr><td>健策 3653</td><td class="down">-28.5 億</td><td>-569 張</td></tr><tr><td>緯穎 6669</td><td class="down">-24.5 億</td><td>-1,627 張</td></tr><tr><td>長榮 2603</td><td class="down">-19.4 億</td><td>-7,961 張</td></tr><tr><td>台光電 2383</td><td class="down">-17.7 億</td><td>-468 張</td></tr><tr><td>文曄 3036</td><td class="down">-13.9 億</td><td>-7,826 張</td></tr><tr><td>華通 2313</td><td class="down">-12.3 億</td><td>-7,056 張</td></tr><tr><td>大聯大 3702</td><td class="down">-11.6 億</td><td>-13,972 張</td></tr></table>
+      <h3>投信買超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>緯穎 6669</td><td class="up">+28.4 億</td><td>1,885 張</td></tr><tr><td>大聯大 3702</td><td class="up">+12.9 億</td><td>15,482 張</td></tr><tr><td>文曄 3036</td><td class="up">+12.8 億</td><td>7,221 張</td></tr><tr><td>技嘉 2376</td><td class="up">+12.7 億</td><td>5,735 張</td></tr><tr><td>台新新光金 2887</td><td class="up">+12.1 億</td><td>41,385 張</td></tr><tr><td>長榮 2603</td><td class="up">+12.0 億</td><td>4,947 張</td></tr><tr><td>健策 3653</td><td class="up">+11.8 億</td><td>237 張</td></tr><tr><td>凱基金 2883</td><td class="up">+10.8 億</td><td>40,020 張</td></tr></table>
+      <h3>投信賣超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>中信金 2891</td><td class="down">-26.1 億</td><td>-47,762 張</td></tr><tr><td>景碩 3189</td><td class="down">-23.5 億</td><td>-5,796 張</td></tr><tr><td>瑞昱 2379</td><td class="down">-20.3 億</td><td>-3,030 張</td></tr><tr><td>國巨* 2327</td><td class="down">-14.1 億</td><td>-4,184 張</td></tr><tr><td>貿聯-KY 3665</td><td class="down">-13.5 億</td><td>-1,070 張</td></tr><tr><td>金像電 2368</td><td class="down">-11.2 億</td><td>-1,708 張</td></tr><tr><td>日月光投控 3711</td><td class="down">-10.6 億</td><td>-2,164 張</td></tr><tr><td>欣興 3037</td><td class="down">-9.0 億</td><td>-1,509 張</td></tr></table>
+      <h3>成交值排行（錢最集中的股票）</h3><table><tr><th>股票</th><th>成交值</th><th>漲跌</th></tr><tr><td>台積電 2330</td><td>821.6 億</td><td class="up">+1.00%</td></tr><tr><td>聯發科 2454</td><td>448.5 億</td><td class="up">+4.62%</td></tr><tr><td>世芯-KY 3661</td><td>289.8 億</td><td class="up">+9.90%</td></tr><tr><td>欣興 3037</td><td>247.4 億</td><td class="up">+5.85%</td></tr><tr><td>創意 3443</td><td>222.4 億</td><td class="up">+9.99%</td></tr><tr><td>台光電 2383</td><td>212.7 億</td><td class="up">+6.34%</td></tr><tr><td>南亞 1303</td><td>211.1 億</td><td class="up">+5.09%</td></tr><tr><td>景碩 3189</td><td>209.3 億</td><td class="up">+4.37%</td></tr><tr><td>台達電 2308</td><td>194.3 億</td><td class="up">+5.66%</td></tr><tr><td>南亞科 2408</td><td>187.4 億</td><td class="up">+7.72%</td></tr></table>
+      <h3>籌碼溫度</h3>
+      <div class="row"><span>漲停／跌停家數</span><span>30 檔／0 檔</span></div>
+      <div class="row"><span>融資餘額（2026-12-15）</span><span class="down">4,180.5 億（-16.1 億）</span></div>
+      <div class="row"><span>外資台指期未平倉</span><span class="down">淨空單 99,571 口（較前日 -6,142 口）</span></div>
+      <div class="sig" style="margin-top:8px">類股漲跌幅為證交所類指數；法人買賣超金額以張數×收盤價估算；成交值為證交所每日收盤行情。融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>
+  <div class="card"><h2>技籌選股觀察（簡化版，2026-12-16）</h2><table>
+      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr><tr><td>台新新光金 2887</td><td>100</td><td>29.35</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 108,528 張</td></tr><tr><td>凱基金 2883</td><td>100</td><td>26.90</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 70,294 張</td></tr><tr><td>廣達 2382</td><td>100</td><td>264.00</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買4天；投信5日 3,577 張</td></tr><tr><td>大聯大 3702</td><td>100</td><td>83.20</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 17,489 張</td></tr><tr><td>創見 2451</td><td>100</td><td>240.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買2天；投信5日 1,869 張</td></tr><tr><td>中華電 2412</td><td>100</td><td>173.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買4天；投信5日 6,850 張</td></tr><tr><td>玉山金 2884</td><td>100</td><td>37.40</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 8,103 張</td></tr><tr><td>可成 2474</td><td>100</td><td>207.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買3天；投信5日 1,301 張</td></tr><tr><td>豐泰 9910</td><td>100</td><td>53.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買3天；投信5日 1,026 張</td></tr><tr><td>長榮 2603</td><td>100</td><td>243.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 11,500 張</td></tr><tr><td>永豐金 2890</td><td>100</td><td>34.65</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 29,121 張</td></tr><tr><td>啟碁 6285</td><td>98</td><td>232.50</td>
+        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 9,077 張</td></tr></table><div class="sig" style="margin-top:8px">簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。</div></div>
+  <div class="card"><h2>空方觀察（技籌反向，2026-12-16）</h2>
+      <div class="sig" style="margin-bottom:8px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div><table>
+      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr><tr><td>力積電 6770</td><td>78</td><td>47.30</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣4天、跌破月線、跌破季線；投信5日 -2,908 張</td></tr><tr><td>臻鼎-KY 4958</td><td>74</td><td>284.50</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-19.7% vs 大盤-5.4%）；投信5日 -13,939 張</td></tr><tr><td>京元電子 2449</td><td>74</td><td>156.50</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線、相對弱勢（5日-11.3% vs 大盤-5.4%）；投信5日 -6,267 張</td></tr><tr><td>材料*-KY 4763</td><td>73</td><td>29.90</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-11.5% vs 大盤-5.4%）；投信5日 -12,109 張</td></tr><tr><td>日月光投控 3711</td><td>71</td><td>492.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線；投信5日 -7,698 張</td></tr><tr><td>欣興 3037</td><td>70</td><td>597.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-10.9% vs 大盤-5.4%）；投信5日 -7,372 張</td></tr><tr><td>金像電 2368</td><td>69</td><td>653.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-12.2% vs 大盤-5.4%）；投信5日 -13,380 張</td></tr><tr><td>致伸 4915</td><td>67</td><td>41.95</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線；投信5日 -8,461 張</td></tr><tr><td>佳世達 2352</td><td>66</td><td>25.15</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線；投信5日 -312 張</td></tr><tr><td>南電 8046</td><td>66</td><td>503.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-22.5% vs 大盤-5.4%）；投信5日 -9,408 張</td></tr><tr><td>漢唐 2404</td><td>66</td><td>862.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-7.5% vs 大盤-5.4%）；投信5日 -1,963 張</td></tr><tr><td>長榮鋼 2211</td><td>64</td><td>72.00</td>
+        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線；投信5日 -4,171 張</td></tr></table><div class="sig" style="margin-top:8px">空方觀察：投信連賣/棄養＋土洋同賣＋法人累計賣超，技術面跌破月線/季線與相對弱勢加分；分點集中度公開資料取不到，以法人累計賣超近似。用於避開接刀、觀察棄養末端，非投資建議、非放空建議。</div></div></div>
+<footer id="foot">資料更新：2026-12-16 17:42:32（Asia/Taipei）。來源：臺灣證券交易所公開資料（mis.twse.com.tw / twse.com.tw），均線由 Yahoo 日線計算。關鍵價位為公開盤勢判讀，非預測、非投資建議。</footer>
 </main>
 <script>
 // 關鍵價位（公開盤勢判讀，可自行修改）
@@ -42,7 +104,7 @@ const fmt=(n,d=0)=>n==null?"—":Number(n).toLocaleString("zh-TW",{minimumFracti
 const cls=n=>n==null?"muted":n>0?"up":n<0?"down":"muted";
 const sign=n=>n==null?"—":(n>0?"+":"")+fmt(n,2);
 const yi=n=>n==null?"—":(n>0?"買超 ":"賣超 ")+fmt(Math.abs(n)/1e8,1)+" 億";
-fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+function render(d){
   const t=d.taiex||{}, o=d.otc||{}, s=d.tsmc||{}, e=d.etf0050||{};
   const sorted=[...LEVELS].sort((a,b)=>b.v-a.v);
   const above=sorted.filter(l=>t.price!=null&&l.v>t.price).pop();
@@ -120,7 +182,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
   ${shorts}`;
   document.getElementById("foot").textContent=
     `資料更新：${d.updated_at}（Asia/Taipei）。來源：${d.source}。關鍵價位為公開盤勢判讀，非預測、非投資建議。`;
-}).catch(()=>{document.getElementById("app").textContent="資料載入失敗，稍後再試。";});
+}
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(render).catch(()=>{const f=document.getElementById("foot");if(f&&!f.textContent.includes("即時載入失敗"))f.textContent+="（即時載入失敗，顯示上次快照）";});
 </script>
 </body>
 </html>
