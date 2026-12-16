@@ -293,98 +293,125 @@
     },
     {
       "date": "2026-12-12",
-      "title": "台股近六週三度單週重挫一成，反彈總是撐不住？先求不傷本，再求翻本",
+      "holdings_action": "未公開新動作，維持謹慎、保護本金",
+      "key_levels": [],
       "source": "Facebook 粉專發文（今周刊、民視整理）",
-      "url": "https://www.businesstoday.com.tw/article/category/183008/post/202612130003/",
       "stance": "保守謹慎",
       "summary": "1995年以來台股單週重挫逾10%僅10次，近六週就占3次，密集度超越2008金融海嘯。前兩次重挫後反彈又快又猛，卻在一至兩週內被賣壓吞沒，都不是真正底部。下週也許又大反彈，但半導體未止穩、資金面未轉好之前，反彈往往只是下一波下跌前的喘息。策略先求不傷本、再求翻本，保留本金再戰；入市近30年未見今年這種大漲半年又大跌的行情。",
-      "key_levels": [],
-      "holdings_action": "未公開新動作，維持謹慎、保護本金"
+      "title": "台股近六週三度單週重挫一成，反彈總是撐不住？先求不傷本，再求翻本",
+      "url": "https://www.businesstoday.com.tw/article/category/183008/post/202612130003/"
     },
     {
       "date": "2026-12-13",
-      "title": "「狂買」與「保護本金」不衝突：持股低搶短線，控制買入比重",
-      "source": "臉書發文（FTNN整理）",
-      "url": "https://www.ftnn.com.tw/news/604832",
-      "stance": "保守謹慎",
-      "summary": "他解釋12/11大跌日「狂買」與12/12喊「保護本金」並不衝突：狂買是因持股部位很低、看一週大跌10%搶個短線，買入也有幫多頭加油打氣的目的；保護本金是控制買入部位資金比重，即使買股票及ETF，也要在劇烈波動下能承受風險。未公布新的現金/持股比例，延續低持股、短線打帶跑框架。",
+      "holdings_action": "持股部位很低，短線買進；控制買入比重，未公布新比例",
       "key_levels": [
         "一週大跌10%"
       ],
-      "holdings_action": "持股部位很低，短線買進；控制買入比重，未公布新比例"
+      "source": "臉書發文（FTNN整理）",
+      "stance": "保守謹慎",
+      "summary": "他解釋12/11大跌日「狂買」與12/12喊「保護本金」並不衝突：狂買是因持股部位很低、看一週大跌10%搶個短線，買入也有幫多頭加油打氣的目的；保護本金是控制買入部位資金比重，即使買股票及ETF，也要在劇烈波動下能承受風險。未公布新的現金/持股比例，延續低持股、短線打帶跑框架。",
+      "title": "「狂買」與「保護本金」不衝突：持股低搶短線，控制買入比重",
+      "url": "https://www.ftnn.com.tw/news/604832"
     },
     {
       "date": "2026-12-14",
-      "title": "台股反彈比預想弱：美股盤後不差，台股信心真是不夠",
-      "source": "臉書發文（風傳媒整理）",
-      "url": "https://www.storm.mg/article/11190653",
-      "stance": "保守謹慎",
-      "summary": "12/14台股開高近千點後漲勢收斂、盤中在37,000點附近震盪，他在臉書直言今天比他預想的弱，美股盤後其實不差，但台股的信心真是不夠。屬日常盤勢評論，未提現金比例、關鍵價位改口或多空翻轉，延續12/12「反彈往往只是下一波下跌前的喘息、先求不傷本」基調。",
+      "holdings_action": "未公開新動作",
       "key_levels": [
         "大盤盤中約37,000點震盪",
         "早盤高點約37,811點"
       ],
-      "holdings_action": "未公開新動作"
+      "source": "臉書發文（風傳媒整理）",
+      "stance": "保守謹慎",
+      "summary": "12/14台股開高近千點後漲勢收斂、盤中在37,000點附近震盪，他在臉書直言今天比他預想的弱，美股盤後其實不差，但台股的信心真是不夠。屬日常盤勢評論，未提現金比例、關鍵價位改口或多空翻轉，延續12/12「反彈往往只是下一波下跌前的喘息、先求不傷本」基調。",
+      "title": "台股反彈比預想弱：美股盤後不差，台股信心真是不夠",
+      "url": "https://www.storm.mg/article/11190653"
     },
     {
       "date": "2026-12-15",
-      "title": "甲骨文營收破220億美元，淨利卻衰退？阮慕驊點出燒錢真相：公司債一直在擴大 | 張庭維 | 新聞",
+      "holdings_action": "未公開新動作",
+      "key_levels": [
+        "甲骨文利息支出年增49%至29.59億美元",
+        "甲骨文本會計年度資本支出900億至950億美元"
+      ],
+      "source": "臉書發文（太報、三立整理）",
+      "stance": "保守謹慎",
+      "summary": "他以甲骨文財報延續信用市場警戒：第二季營收221億美元年增38%、算力租賃成長146%、待履行合約6,380億美元，AI需求不缺買盤；但淨利衰退19%，利息支出年增49%至29.59億美元，自由現金流仍為負，本會計年度資本支出維持900億至950億美元未縮手。他指出股市看營收成長、債市看還不還得出錢，兩者現在給出不同答案，公司債利差因此擴大。未提現金比例、關鍵價位改口或多空翻轉，延續先求不傷本與信用風險框架。",
+      "title": "甲骨文營收大增、淨利卻衰退：AI的問題不是沒人買，是借貸與利息負擔",
+      "url": "https://www.taisounds.com/news/content/76/315355"
+    },
+    {
+      "date": "2026-12-16",
+      "holdings_action": "未公開新動作",
+      "key_levels": [
+        "三波累計跌29,022點、淨跌15,121點",
+        "12/16盤中低34,847點",
+        "高點49,968點（10/6）"
+      ],
+      "source": "臉書發文（風傳媒、東森財經、三立整理）",
+      "stance": "保守謹慎",
+      "summary": "12/16台股盤中下探34,847點後V轉，他精算10/6高點49,968點以來三波殺盤累計跌29,022點、淨跌15,121點，指出多數人虧損擴大的原因是每波大跌沒閃掉、反彈反而加碼攤平而非減碼，愈套愈深。第一波反彈靠國安利多、第二波靠黃仁勳復職，都令人振奮卻未真正落底；他強調真的低點不會靠利多撐起，而是靠利空不斷重擊出來，並引約翰坦伯頓「行情總在絕望中誕生」。未公布新現金/持股比例，也未宣布大舉買賣或關鍵價位改口，延續先求不傷本、反彈不追價的保守框架。",
+      "title": "台股三波殺盤累跌29,022點：反彈加碼才是越套越深，真的低點靠利空重擊出來",
+      "url": "https://www.storm.mg/article/11191428"
+    },
+    {
+      "date": "2026-12-15",
+      "holdings_action": "未公開",
+      "key_levels": [],
       "source": "風傳媒（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE55OWliNUNpVW84bkNJTDIyTTJOQUV4dVBPb1VCdXUyLU5ReWo0aFFWdnU0NGpOREU3NE9ROGc0N1Z4NTNmWUJsVkZLdW9xZw?oc=5",
       "stance": "自動抓取",
       "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "title": "甲骨文營收破220億美元，淨利卻衰退？阮慕驊點出燒錢真相：公司債一直在擴大 | 張庭維 | 新聞",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE55OWliNUNpVW84bkNJTDIyTTJOQUV4dVBPb1VCdXUyLU5ReWo0aFFWdnU0NGpOREU3NE9ROGc0N1Z4NTNmWUJsVkZLdW9xZw?oc=5"
     },
     {
       "date": "2026-12-15",
+      "holdings_action": "未公開",
+      "key_levels": [],
+      "source": "三立新聞（自動抓取）",
+      "stance": "自動抓取",
+      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
       "title": "甲骨文營收221億美元「淨利跌19%」 阮慕驊示警1事藏隱憂",
-      "source": "三立新聞（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE94MWFlNFFjRS1kZ1k5MXBObGJNZ25WUll5SlVTRlpsQ0FLSGp3UHRWdXhOZmQxVEFGSDRxQ0xqd1cxZWx6WUcxaEt6MA?oc=5",
-      "stance": "自動抓取",
-      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE94MWFlNFFjRS1kZ1k5MXBObGJNZ25WUll5SlVTRlpsQ0FLSGp3UHRWdXhOZmQxVEFGSDRxQ0xqd1cxZWx6WUcxaEt6MA?oc=5"
     },
     {
       "date": "2026-12-15",
+      "holdings_action": "未公開",
+      "key_levels": [],
+      "source": "三立新聞（自動抓取）",
+      "stance": "自動抓取",
+      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
       "title": "費半重挫近7%「年線失守倒數？」　阮慕驊揭3大危機",
-      "source": "三立新聞（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9CWmhJNHFUSVJfSmdZM1FDRWlpb3pFUFI1ckVWdjZkSEFFSDl4aEdMZHFQWGtDUXZtZnZJS2NCR2hoXzlySHh6dtIBTEFVX3lxTE9zdnFNQWRnTEFteEFZYUFLX1FJb2hxZEJ2Zk02amNqTm9oWEgzMDh0Y2JFVW9QcmJsc0ktdWlILVZ0dFFRUUxteFNEdlg?oc=5",
-      "stance": "自動抓取",
-      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9CWmhJNHFUSVJfSmdZM1FDRWlpb3pFUFI1ckVWdjZkSEFFSDl4aEdMZHFQWGtDUXZtZnZJS2NCR2hoXzlySHh6dtIBTEFVX3lxTE9zdnFNQWRnTEFteEFZYUFLX1FJb2hxZEJ2Zk02amNqTm9oWEgzMDh0Y2JFVW9QcmJsc0ktdWlILVZ0dFFRUUxteFNEdlg?oc=5"
     },
     {
       "date": "2026-12-16",
+      "holdings_action": "未公開",
+      "key_levels": [],
+      "source": "三立新聞（自動抓取）",
+      "stance": "自動抓取",
+      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
       "title": "台股三波跌掉2.9萬點！阮慕驊揪出元凶：絕望到手麻腳麻",
-      "source": "三立新聞（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5qRlUyT3BnY2Zvcnp4bC1vWWlmSjJvWFRwb3d4bTMzOHZJU0hNeEhydEl4TXBHS2pReHJTc1N6cW5JblNFTk5tRmE0TQ?oc=5",
-      "stance": "自動抓取",
-      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5qRlUyT3BnY2Zvcnp4bC1vWWlmSjJvWFRwb3d4bTMzOHZJU0hNeEhydEl4TXBHS2pReHJTc1N6cW5JblNFTk5tRmE0TQ?oc=5"
     },
     {
       "date": "2026-12-16",
+      "holdings_action": "未公開",
+      "key_levels": [],
+      "source": "Yahoo股市（自動抓取）",
+      "stance": "自動抓取",
+      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
       "title": "三波跌掉29022點 台股驚見破底翻 阮慕驊：低點是靠利空砸出來",
-      "source": "Yahoo股市（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxPUlhpSlFidGctblRxU094dG13ZzVWWVUzMU14TkdNeDRMcTBpMU9mdnI4LVZHLVVPZ3MwcVhmcllPcGItakViNWg2MUE3NkZPcEIzSWJEd3VmU1RnQzhlSFExVlN3ZWdQMldxaE9MNGhMQjlxR0xrTm5ORXpRSW9hSHNfc042bXI4VHJrX2RVS3ViQXM2TmIyelF4dnNSM0FnbWptMFJYckt2dWVMck4tN3ZmU2ozNURfOTZwVHgzVTYwekNqMFJ3ck8zUkZXc1ZsQ0VNZDFTSW5nLXZGdUtHWHRQV0RoOWhqMUdzbnNpdTg3MEZvZEVBelJHbHdjdlNscGhLUnNPZmZoSU9QVXhVSWtPb0pEMzFWV2U5TTdORGlzMDdvck5jc1c1SEZOWWEwTjVuZFVGTDB5dklWbmFLMmpwQ25sTTZlYUZqX25BQlBCTnpsOGFDRFFrdUQtZjA5RWdoZm11QmlsYlEwVncyODE0cW5FNVNNR25FdllrY0dOVWxXV1E?oc=5",
-      "stance": "自動抓取",
-      "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "url": "https://news.google.com/rss/articles/CBMihgNBVV95cUxPUlhpSlFidGctblRxU094dG13ZzVWWVUzMU14TkdNeDRMcTBpMU9mdnI4LVZHLVVPZ3MwcVhmcllPcGItakViNWg2MUE3NkZPcEIzSWJEd3VmU1RnQzhlSFExVlN3ZWdQMldxaE9MNGhMQjlxR0xrTm5ORXpRSW9hSHNfc042bXI4VHJrX2RVS3ViQXM2TmIyelF4dnNSM0FnbWptMFJYckt2dWVMck4tN3ZmU2ozNURfOTZwVHgzVTYwekNqMFJ3ck8zUkZXc1ZsQ0VNZDFTSW5nLXZGdUtHWHRQV0RoOWhqMUdzbnNpdTg3MEZvZEVBelJHbHdjdlNscGhLUnNPZmZoSU9QVXhVSWtPb0pEMzFWV2U5TTdORGlzMDdvck5jc1c1SEZOWWEwTjVuZFVGTDB5dklWbmFLMmpwQ25sTTZlYUZqX25BQlBCTnpsOGFDRFFrdUQtZjA5RWdoZm11QmlsYlEwVncyODE0cW5FNVNNR25FdllrY0dOVWxXV1E?oc=5"
     },
     {
       "date": "2026-12-16",
-      "title": "營收暴增38％、AI訂單衝6380億美元也沒用？甲骨文淨利反跌19％ 阮慕驊揭背後資金警訊",
+      "holdings_action": "未公開",
+      "key_levels": [],
       "source": "Yahoo股市（自動抓取）",
-      "url": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxPcXNmVDJrZFFnZFNmN2RKLWVTU3FCU2U2VGlCQmYwRlh6YjlpTDlVTmtiY3F2bXJaSlV4a05fMGVVUXlKZHpHRjNrTWFmbUczZDhLTk9qMzdZdHVsT0hfYzBxZUxmUWxxX3h6QUhiOXRFSEhpY2EtR2xxbUo3RnN0aFVqMFN2endwUHVtQ2JPU3BkSlFiMDJsX1gwYmVwa0FyRlU0SVNDX3VHcVZVM2RveUZjQUJpLTJfaF9NcmxKMU9nWkJyWGVKaURVYlo2SEYyV1hlLXBfdnpla3p3SFBuNzBGN1A2ejN2U0hzdF9XR0dtb2Vtakh3VlFPbThYeWdndTh2OFhaa3FaRzNIcGhlRVZ4MWVHTC1oRlVaSTdfYUZfWHl1aHQ1TnVVNV9CT05IWEFGbXdQSWF5ZDJpaE5NbE84Y3hObWU5YjQ5Qm5uSElpWkhiOXhxUEREb3hqRmdCRGpLOU04R2wyUmpqTUhVdHFCWmpMeDVyV3dUT2FPZUp3OW5EMTdsMTJiNmUwNjlEczhiWnJHM19mdnBJai0xWU5GY2VHS2NXLUF0OVpCWVNIbWNreWtNNGZSZ3kzT2pRT3NFejhPaFJLdzJWWlcxR1FRMHU?oc=5",
       "stance": "自動抓取",
       "summary": "自動抓取的新聞標題，點連結看原文。重大觀點變化由球球判讀後補上摘要。",
-      "key_levels": [],
-      "holdings_action": "未公開"
+      "title": "營收暴增38％、AI訂單衝6380億美元也沒用？甲骨文淨利反跌19％ 阮慕驊揭背後資金警訊",
+      "url": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxPcXNmVDJrZFFnZFNmN2RKLWVTU3FCU2U2VGlCQmYwRlh6YjlpTDlVTmtiY3F2bXJaSlV4a05fMGVVUXlKZHpHRjNrTWFmbUczZDhLTk9qMzdZdHVsT0hfYzBxZUxmUWxxX3h6QUhiOXRFSEhpY2EtR2xxbUo3RnN0aFVqMFN2endwUHVtQ2JPU3BkSlFiMDJsX1gwYmVwa0FyRlU0SVNDX3VHcVZVM2RveUZjQUJpLTJfaF9NcmxKMU9nWkJyWGVKaURVYlo2SEYyV1hlLXBfdnpla3p3SFBuNzBGN1A2ejN2U0hzdF9XR0dtb2Vtakh3VlFPbThYeWdndTh2OFhaa3FaRzNIcGhlRVZ4MWVHTC1oRlVaSTdfYUZfWHl1aHQ1TnVVNV9CT05IWEFGbXdQSWF5ZDJpaE5NbE84Y3hObWU5YjQ5Qm5uSElpWkhiOXhxUEREb3hqRmdCRGpLOU04R2wyUmpqTUhVdHFCWmpMeDVyV3dUT2FPZUp3OW5EMTdsMTJiNmUwNjlEczhiWnJHM19mdnBJai0xWU5GY2VHS2NXLUF0OVpCWVNIbWNreWtNNGZSZ3kzT2pRT3NFejhPaFJLdzJWWlcxR1FRMHU?oc=5"
     }
   ],
   "framework": [
@@ -434,7 +461,7 @@
   ],
   "market_contrast": "客觀對照：他11/21喊現金為王後，大盤11/23盤中見35,442低點、11/24暴漲3,310點，短線確實止穩反彈；他12/3提醒主動式ETF彈得兇跌也兇、12/5示警下周波動加大，隨後12/7大盤再破40,000、12/11崩2,066點，方向與其保守配置一致。他劃的36,000防線實際在11/23盤中已被跌破至35,442，之後反彈至42,043又回落至36,814，顯示36,000是心理防線而非精確底部；40,000站穩條件至今未達成。台積電2,000元防線12/11暫守。他的判斷強項在部位紀律與風險情境，弱項是關鍵價位為整數心理關卡、對精確落底時間明言難以判斷，整理三季至一年的預測尚待驗證。",
   "narrative": "這一個月他的觀點主線是從「跌的是本益比、不是盈餘」一路退守到「現金為王、長期抗戰」。11月中旬黃仁勳事件初期，他用數據拆解認為AI盈餘預估未被下修、只是估值壓縮與換標的；11/20台股殺到36,033、輝達自高點腰斬後，他在11/21轉向現金為王，強調恐慌中基本面一文不值、先活下來。11月底反彈期他一面指出融資洗掉1/3、籌碼轉乾淨，一面緊盯信用市場（AI企業CDS、垃圾債）與外資集中賣超台積電的結構問題，不追反彈。12月初輝達遲交季報與台灣出貨調查、聯準會升息循環未結束，讓他把配置正式降到現金7成、基本2成、短線1成，並劃下36,000點與台積電2,000元兩條防線；12/11再崩2,066點時，他只用短線部位逆勢買進，整體仍主張等明年1月法說與CSP展望定調、整理恐需三季到一年，放棄V轉幻想。",
-  "period": "2026-11-13 至 2026-12-14",
+  "period": "2026-11-13 至 2026-12-16",
   "subject": "阮慕驊",
   "turning_points": [
     "2026-11-21：由「跌的是本益比」轉向「現金為王」，恐慌中先活下來",
