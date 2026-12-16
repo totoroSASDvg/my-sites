@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16 17:15:50",
+ "updated_at": "2026-12-16 17:42:32",
  "timezone": "Asia/Taipei",
  "source": "臺灣證券交易所公開資料（mis.twse.com.tw / twse.com.tw），均線由 Yahoo 日線計算",
  "taiex": {
@@ -67,7 +67,7 @@
    "limit": 0
   }
  },
- "turnover": 772792484742.0,
+ "turnover": 776828419751.0,
  "breadth_date": "2026-12-16",
  "taiex_ma": {
   "ma5": 37644.5,
@@ -94,8 +94,8 @@
      "投信近5日買超5天",
      "投信連買5天（認養）"
     ],
-    "trust_lots_5d": 80899,
-    "foreign_lots_5d": -77686
+    "trust_lots_5d": 108528,
+    "foreign_lots_5d": -116892
    },
    {
     "code": "2883",
@@ -106,8 +106,8 @@
      "投信近5日買超5天",
      "投信連買5天（認養）"
     ],
-    "trust_lots_5d": 68037,
-    "foreign_lots_5d": -66712
+    "trust_lots_5d": 70294,
+    "foreign_lots_5d": -67631
    },
    {
     "code": "2382",
@@ -119,8 +119,8 @@
      "投信連買5天（認養）",
      "土洋同買4天"
     ],
-    "trust_lots_5d": 2401,
-    "foreign_lots_5d": 817
+    "trust_lots_5d": 3577,
+    "foreign_lots_5d": 615
    },
    {
     "code": "3702",
@@ -131,20 +131,8 @@
      "投信近5日買超5天",
      "投信連買5天（認養）"
     ],
-    "trust_lots_5d": 21907,
-    "foreign_lots_5d": -17615
-   },
-   {
-    "code": "6285",
-    "name": "啟碁",
-    "score": 100,
-    "close": 232.5,
-    "signals": [
-     "投信近5日買超5天",
-     "投信連買5天（認養）"
-    ],
-    "trust_lots_5d": 7391,
-    "foreign_lots_5d": -2070
+    "trust_lots_5d": 17489,
+    "foreign_lots_5d": -16348
    },
    {
     "code": "2451",
@@ -154,10 +142,10 @@
     "signals": [
      "投信近5日買超5天",
      "投信連買5天（認養）",
-     "土洋同買3天"
+     "土洋同買2天"
     ],
-    "trust_lots_5d": 1749,
-    "foreign_lots_5d": -114
+    "trust_lots_5d": 1869,
+    "foreign_lots_5d": -282
    },
    {
     "code": "2412",
@@ -169,21 +157,8 @@
      "投信連買5天（認養）",
      "土洋同買4天"
     ],
-    "trust_lots_5d": 6195,
-    "foreign_lots_5d": 9713
-   },
-   {
-    "code": "3029",
-    "name": "零壹",
-    "score": 100,
-    "close": 150.5,
-    "signals": [
-     "投信近5日買超5天",
-     "投信連買5天（認養）",
-     "土洋同買3天"
-    ],
-    "trust_lots_5d": 560,
-    "foreign_lots_5d": 213
+    "trust_lots_5d": 6850,
+    "foreign_lots_5d": 8985
    },
    {
     "code": "2884",
@@ -192,11 +167,10 @@
     "close": 37.4,
     "signals": [
      "投信近5日買超5天",
-     "投信連買5天（認養）",
-     "土洋同買2天"
+     "投信連買5天（認養）"
     ],
-    "trust_lots_5d": 5773,
-    "foreign_lots_5d": -13818
+    "trust_lots_5d": 8103,
+    "foreign_lots_5d": -26081
    },
    {
     "code": "2474",
@@ -208,34 +182,57 @@
      "投信連買5天（認養）",
      "土洋同買3天"
     ],
-    "trust_lots_5d": 1310,
-    "foreign_lots_5d": 569
+    "trust_lots_5d": 1301,
+    "foreign_lots_5d": 177
    },
    {
-    "code": "2395",
-    "name": "研華",
+    "code": "9910",
+    "name": "豐泰",
     "score": 100,
-    "close": 687.0,
+    "close": 53.5,
     "signals": [
      "投信近5日買超5天",
      "投信連買5天（認養）",
-     "土洋同買2天"
+     "土洋同買3天"
     ],
-    "trust_lots_5d": 2153,
-    "foreign_lots_5d": -2278
+    "trust_lots_5d": 1026,
+    "foreign_lots_5d": 213
    },
    {
-    "code": "5288",
-    "name": "豐祥-KY",
+    "code": "2603",
+    "name": "長榮",
     "score": 100,
-    "close": 164.0,
+    "close": 243.5,
     "signals": [
      "投信近5日買超5天",
-     "投信連買5天（認養）",
-     "土洋同買5天"
+     "投信連買5天（認養）"
     ],
-    "trust_lots_5d": 85,
-    "foreign_lots_5d": 40
+    "trust_lots_5d": 11500,
+    "foreign_lots_5d": -17924
+   },
+   {
+    "code": "2890",
+    "name": "永豐金",
+    "score": 100,
+    "close": 34.65,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 29121,
+    "foreign_lots_5d": -46878
+   },
+   {
+    "code": "6285",
+    "name": "啟碁",
+    "score": 98,
+    "close": 232.5,
+    "signals": [
+     "投信近5日買超5天",
+     "投信連買5天（認養）"
+    ],
+    "trust_lots_5d": 9077,
+    "foreign_lots_5d": -4335
    }
   ],
   "note": "簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。"
@@ -245,50 +242,50 @@
   "days": 5,
   "picks": [
    {
-    "code": "1101",
-    "name": "台泥",
-    "score": 77,
-    "close": 23.0,
+    "code": "6770",
+    "name": "力積電",
+    "score": 78,
+    "close": 47.3,
     "signals": [
      "投信近5日賣超5天",
      "投信連賣5天（棄養）",
-     "土洋同賣3天",
+     "土洋同賣4天",
      "跌破月線",
      "跌破季線"
     ],
-    "trust_lots_5d": -8520,
-    "foreign_lots_5d": -21717
+    "trust_lots_5d": -2908,
+    "foreign_lots_5d": -7655
    },
    {
-    "code": "3037",
-    "name": "欣興",
-    "score": 75,
-    "close": 597.0,
+    "code": "4958",
+    "name": "臻鼎-KY",
+    "score": 74,
+    "close": 284.5,
+    "signals": [
+     "投信近5日賣超5天",
+     "投信連賣5天（棄養）",
+     "跌破月線",
+     "跌破季線",
+     "相對弱勢（5日-19.7% vs 大盤-5.4%）"
+    ],
+    "trust_lots_5d": -13939,
+    "foreign_lots_5d": 18033
+   },
+   {
+    "code": "2449",
+    "name": "京元電子",
+    "score": 74,
+    "close": 156.5,
     "signals": [
      "投信近5日賣超5天",
      "投信連賣5天（棄養）",
      "土洋同賣2天",
      "跌破月線",
      "跌破季線",
-     "相對弱勢（5日-10.9% vs 大盤-5.4%）"
+     "相對弱勢（5日-11.3% vs 大盤-5.4%）"
     ],
-    "trust_lots_5d": -6886,
-    "foreign_lots_5d": 916
-   },
-   {
-    "code": "6770",
-    "name": "力積電",
-    "score": 73,
-    "close": 47.3,
-    "signals": [
-     "投信近5日賣超5天",
-     "投信連賣5天（棄養）",
-     "土洋同賣3天",
-     "跌破月線",
-     "跌破季線"
-    ],
-    "trust_lots_5d": -3642,
-    "foreign_lots_5d": -1339
+    "trust_lots_5d": -6267,
+    "foreign_lots_5d": 3981
    },
    {
     "code": "4763",
@@ -302,73 +299,43 @@
      "跌破季線",
      "相對弱勢（5日-11.5% vs 大盤-5.4%）"
     ],
-    "trust_lots_5d": -12134,
-    "foreign_lots_5d": 11139
+    "trust_lots_5d": -12109,
+    "foreign_lots_5d": 11791
    },
    {
-    "code": "1301",
-    "name": "台塑",
-    "score": 72,
-    "close": 54.2,
+    "code": "3711",
+    "name": "日月光投控",
+    "score": 71,
+    "close": 492.0,
+    "signals": [
+     "投信近5日賣超5天",
+     "投信連賣5天（棄養）",
+     "土洋同賣2天",
+     "跌破月線",
+     "跌破季線"
+    ],
+    "trust_lots_5d": -7698,
+    "foreign_lots_5d": 1917
+   },
+   {
+    "code": "3037",
+    "name": "欣興",
+    "score": 70,
+    "close": 597.0,
     "signals": [
      "投信近5日賣超5天",
      "投信連賣5天（棄養）",
      "跌破月線",
      "跌破季線",
-     "相對弱勢（5日-8.6% vs 大盤-5.4%）"
+     "相對弱勢（5日-10.9% vs 大盤-5.4%）"
     ],
-    "trust_lots_5d": -60334,
-    "foreign_lots_5d": 34607
-   },
-   {
-    "code": "1102",
-    "name": "亞泥",
-    "score": 71,
-    "close": 32.1,
-    "signals": [
-     "投信近5日賣超5天",
-     "投信連賣5天（棄養）",
-     "土洋同賣3天",
-     "跌破月線",
-     "跌破季線"
-    ],
-    "trust_lots_5d": -102,
-    "foreign_lots_5d": -3222
-   },
-   {
-    "code": "3014",
-    "name": "聯陽",
-    "score": 71,
-    "close": 115.0,
-    "signals": [
-     "投信近5日賣超5天",
-     "投信連賣5天（棄養）",
-     "土洋同賣3天",
-     "跌破月線",
-     "跌破季線"
-    ],
-    "trust_lots_5d": -73,
-    "foreign_lots_5d": -379
-   },
-   {
-    "code": "4958",
-    "name": "臻鼎-KY",
-    "score": 71,
-    "close": 284.5,
-    "signals": [
-     "投信近5日賣超5天",
-     "投信連賣5天（棄養）",
-     "跌破月線",
-     "跌破季線",
-     "相對弱勢（5日-19.7% vs 大盤-5.4%）"
-    ],
-    "trust_lots_5d": -8531,
-    "foreign_lots_5d": 11516
+    "trust_lots_5d": -7372,
+    "foreign_lots_5d": 6962
    },
    {
     "code": "2368",
     "name": "金像電",
-    "score": 67,
+    "score": 69,
     "close": 653.0,
     "signals": [
      "投信近5日賣超5天",
@@ -377,13 +344,13 @@
      "跌破季線",
      "相對弱勢（5日-12.2% vs 大盤-5.4%）"
     ],
-    "trust_lots_5d": -10733,
-    "foreign_lots_5d": 9778
+    "trust_lots_5d": -13380,
+    "foreign_lots_5d": 10971
    },
    {
     "code": "4915",
     "name": "致伸",
-    "score": 66,
+    "score": 67,
     "close": 41.95,
     "signals": [
      "投信近5日賣超5天",
@@ -391,14 +358,14 @@
      "跌破月線",
      "跌破季線"
     ],
-    "trust_lots_5d": -7762,
-    "foreign_lots_5d": 5724
+    "trust_lots_5d": -8461,
+    "foreign_lots_5d": 7278
    },
    {
-    "code": "2105",
-    "name": "正新",
+    "code": "2352",
+    "name": "佳世達",
     "score": 66,
-    "close": 28.65,
+    "close": 25.15,
     "signals": [
      "投信近5日賣超5天",
      "投信連賣5天（棄養）",
@@ -406,8 +373,23 @@
      "跌破月線",
      "跌破季線"
     ],
-    "trust_lots_5d": -480,
-    "foreign_lots_5d": 299
+    "trust_lots_5d": -312,
+    "foreign_lots_5d": -154
+   },
+   {
+    "code": "8046",
+    "name": "南電",
+    "score": 66,
+    "close": 503.0,
+    "signals": [
+     "投信近5日賣超5天",
+     "投信連賣5天（棄養）",
+     "跌破月線",
+     "跌破季線",
+     "相對弱勢（5日-22.5% vs 大盤-5.4%）"
+    ],
+    "trust_lots_5d": -9408,
+    "foreign_lots_5d": 12860
    },
    {
     "code": "2404",
@@ -421,10 +403,434 @@
      "跌破季線",
      "相對弱勢（5日-7.5% vs 大盤-5.4%）"
     ],
-    "trust_lots_5d": -1618,
-    "foreign_lots_5d": 1073
+    "trust_lots_5d": -1963,
+    "foreign_lots_5d": 1221
+   },
+   {
+    "code": "2211",
+    "name": "長榮鋼",
+    "score": 64,
+    "close": 72.0,
+    "signals": [
+     "投信近5日賣超5天",
+     "投信連賣5天（棄養）",
+     "跌破月線",
+     "跌破季線"
+    ],
+    "trust_lots_5d": -4171,
+    "foreign_lots_5d": 2866
    }
   ],
   "note": "空方觀察：投信連賣/棄養＋土洋同賣＋法人累計賣超，技術面跌破月線/季線與相對弱勢加分；分點集中度公開資料取不到，以法人累計賣超近似。用於避開接刀、觀察棄養末端，非投資建議、非放空建議。"
+ },
+ "money_flow": {
+  "date": "2026-12-16",
+  "note": "類股漲跌幅為證交所類指數；法人買賣超金額以張數×收盤價估算；成交值為證交所每日收盤行情。",
+  "sectors": {
+   "top": [
+    {
+     "name": "電子零組件",
+     "change_pct": 4.79
+    },
+    {
+     "name": "電子通路",
+     "change_pct": 4.71
+    },
+    {
+     "name": "光電",
+     "change_pct": 4.55
+    },
+    {
+     "name": "電腦及週邊設備",
+     "change_pct": 4.51
+    },
+    {
+     "name": "電機機械",
+     "change_pct": 3.84
+    },
+    {
+     "name": "塑膠",
+     "change_pct": 3.81
+    },
+    {
+     "name": "電器電纜",
+     "change_pct": 2.58
+    },
+    {
+     "name": "綠能環保",
+     "change_pct": 2.54
+    }
+   ],
+   "bottom": [
+    {
+     "name": "玻璃陶瓷",
+     "change_pct": -1.21
+    },
+    {
+     "name": "航運",
+     "change_pct": -1.0
+    },
+    {
+     "name": "食品",
+     "change_pct": -0.84
+    },
+    {
+     "name": "貿易百貨",
+     "change_pct": -0.77
+    },
+    {
+     "name": "運動休閒",
+     "change_pct": -0.64
+    }
+   ]
+  },
+  "inst_rank": {
+   "foreign_buy": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "foreign_lots": 12154,
+     "trust_lots": 260,
+     "foreign_yi": 25.8,
+     "trust_yi": 0.6
+    },
+    {
+     "code": "2379",
+     "name": "瑞昱",
+     "foreign_lots": 3024,
+     "trust_lots": -3030,
+     "foreign_yi": 20.2,
+     "trust_yi": -20.3
+    },
+    {
+     "code": "3665",
+     "name": "貿聯-KY",
+     "foreign_lots": 1428,
+     "trust_lots": -1070,
+     "foreign_yi": 18.0,
+     "trust_yi": -13.5
+    },
+    {
+     "code": "3189",
+     "name": "景碩",
+     "foreign_lots": 4210,
+     "trust_lots": -5796,
+     "foreign_yi": 17.1,
+     "trust_yi": -23.5
+    },
+    {
+     "code": "2308",
+     "name": "台達電",
+     "foreign_lots": 1755,
+     "trust_lots": 330,
+     "foreign_yi": 17.0,
+     "trust_yi": 3.2
+    },
+    {
+     "code": "2891",
+     "name": "中信金",
+     "foreign_lots": 28269,
+     "trust_lots": -47762,
+     "foreign_yi": 15.4,
+     "trust_yi": -26.1
+    },
+    {
+     "code": "2303",
+     "name": "聯電",
+     "foreign_lots": 17684,
+     "trust_lots": -2817,
+     "foreign_yi": 14.6,
+     "trust_yi": -2.3
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "foreign_lots": 381,
+     "trust_lots": 79,
+     "foreign_yi": 13.4,
+     "trust_yi": 2.8
+    }
+   ],
+   "foreign_sell": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "foreign_lots": -3230,
+     "trust_lots": 488,
+     "foreign_yi": -65.2,
+     "trust_yi": 9.9
+    },
+    {
+     "code": "3653",
+     "name": "健策",
+     "foreign_lots": -569,
+     "trust_lots": 237,
+     "foreign_yi": -28.5,
+     "trust_yi": 11.8
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "foreign_lots": -1627,
+     "trust_lots": 1885,
+     "foreign_yi": -24.5,
+     "trust_yi": 28.4
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "foreign_lots": -7961,
+     "trust_lots": 4947,
+     "foreign_yi": -19.4,
+     "trust_yi": 12.0
+    },
+    {
+     "code": "2383",
+     "name": "台光電",
+     "foreign_lots": -468,
+     "trust_lots": -40,
+     "foreign_yi": -17.7,
+     "trust_yi": -1.5
+    },
+    {
+     "code": "3036",
+     "name": "文曄",
+     "foreign_lots": -7826,
+     "trust_lots": 7221,
+     "foreign_yi": -13.9,
+     "trust_yi": 12.8
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "foreign_lots": -7056,
+     "trust_lots": 1226,
+     "foreign_yi": -12.3,
+     "trust_yi": 2.1
+    },
+    {
+     "code": "3702",
+     "name": "大聯大",
+     "foreign_lots": -13972,
+     "trust_lots": 15482,
+     "foreign_yi": -11.6,
+     "trust_yi": 12.9
+    }
+   ],
+   "trust_buy": [
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "foreign_lots": -1627,
+     "trust_lots": 1885,
+     "foreign_yi": -24.5,
+     "trust_yi": 28.4
+    },
+    {
+     "code": "3702",
+     "name": "大聯大",
+     "foreign_lots": -13972,
+     "trust_lots": 15482,
+     "foreign_yi": -11.6,
+     "trust_yi": 12.9
+    },
+    {
+     "code": "3036",
+     "name": "文曄",
+     "foreign_lots": -7826,
+     "trust_lots": 7221,
+     "foreign_yi": -13.9,
+     "trust_yi": 12.8
+    },
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "foreign_lots": -4162,
+     "trust_lots": 5735,
+     "foreign_yi": -9.2,
+     "trust_yi": 12.7
+    },
+    {
+     "code": "2887",
+     "name": "台新新光金",
+     "foreign_lots": -33485,
+     "trust_lots": 41385,
+     "foreign_yi": -9.8,
+     "trust_yi": 12.1
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "foreign_lots": -7961,
+     "trust_lots": 4947,
+     "foreign_yi": -19.4,
+     "trust_yi": 12.0
+    },
+    {
+     "code": "3653",
+     "name": "健策",
+     "foreign_lots": -569,
+     "trust_lots": 237,
+     "foreign_yi": -28.5,
+     "trust_yi": 11.8
+    },
+    {
+     "code": "2883",
+     "name": "凱基金",
+     "foreign_lots": -32188,
+     "trust_lots": 40020,
+     "foreign_yi": -8.7,
+     "trust_yi": 10.8
+    }
+   ],
+   "trust_sell": [
+    {
+     "code": "2891",
+     "name": "中信金",
+     "foreign_lots": 28269,
+     "trust_lots": -47762,
+     "foreign_yi": 15.4,
+     "trust_yi": -26.1
+    },
+    {
+     "code": "3189",
+     "name": "景碩",
+     "foreign_lots": 4210,
+     "trust_lots": -5796,
+     "foreign_yi": 17.1,
+     "trust_yi": -23.5
+    },
+    {
+     "code": "2379",
+     "name": "瑞昱",
+     "foreign_lots": 3024,
+     "trust_lots": -3030,
+     "foreign_yi": 20.2,
+     "trust_yi": -20.3
+    },
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "foreign_lots": 3243,
+     "trust_lots": -4184,
+     "foreign_yi": 10.9,
+     "trust_yi": -14.1
+    },
+    {
+     "code": "3665",
+     "name": "貿聯-KY",
+     "foreign_lots": 1428,
+     "trust_lots": -1070,
+     "foreign_yi": 18.0,
+     "trust_yi": -13.5
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "foreign_lots": 1244,
+     "trust_lots": -1708,
+     "foreign_yi": 8.1,
+     "trust_yi": -11.2
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "foreign_lots": 1375,
+     "trust_lots": -2164,
+     "foreign_yi": 6.8,
+     "trust_yi": -10.6
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "foreign_lots": 1362,
+     "trust_lots": -1509,
+     "foreign_yi": 8.1,
+     "trust_yi": -9.0
+    }
+   ]
+  },
+  "turnover_top": [
+   {
+    "code": "2330",
+    "name": "台積電",
+    "close": 2020.0,
+    "change_pct": 1.0,
+    "amount_yi": 821.6
+   },
+   {
+    "code": "2454",
+    "name": "聯發科",
+    "close": 3510.0,
+    "change_pct": 4.62,
+    "amount_yi": 448.5
+   },
+   {
+    "code": "3661",
+    "name": "世芯-KY",
+    "close": 4495.0,
+    "change_pct": 9.9,
+    "amount_yi": 289.8
+   },
+   {
+    "code": "3037",
+    "name": "欣興",
+    "close": 597.0,
+    "change_pct": 5.85,
+    "amount_yi": 247.4
+   },
+   {
+    "code": "3443",
+    "name": "創意",
+    "close": 6605.0,
+    "change_pct": 9.99,
+    "amount_yi": 222.4
+   },
+   {
+    "code": "2383",
+    "name": "台光電",
+    "close": 3775.0,
+    "change_pct": 6.34,
+    "amount_yi": 212.7
+   },
+   {
+    "code": "1303",
+    "name": "南亞",
+    "close": 196.0,
+    "change_pct": 5.09,
+    "amount_yi": 211.1
+   },
+   {
+    "code": "3189",
+    "name": "景碩",
+    "close": 406.0,
+    "change_pct": 4.37,
+    "amount_yi": 209.3
+   },
+   {
+    "code": "2308",
+    "name": "台達電",
+    "close": 971.0,
+    "change_pct": 5.66,
+    "amount_yi": 194.3
+   },
+   {
+    "code": "2408",
+    "name": "南亞科",
+    "close": 300.0,
+    "change_pct": 7.72,
+    "amount_yi": 187.4
+   }
+  ],
+  "futures": {
+   "net_oi": -99571,
+   "change": -6142,
+   "prev_date": "2026-12-15"
+  },
+  "margin": {
+   "balance_yi": 4180.5,
+   "change_yi": -16.1
+  },
+  "margin_date": "2026-12-15"
  }
 }

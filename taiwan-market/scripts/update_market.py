@@ -93,8 +93,12 @@ def breadth_and_prices(ds):
                     turnover = num(r[1])
         elif "每日收盤行情" in title:
             for r in t.get("data", []):
-                prices[r[0].strip()] = {"name": r[1].strip(), "close": num(r[8]),
-                                        "volume": num(r[2])}
+                close, diff = num(r[8]), num(r[10])
+                sign = -1 if "green" in str(r[9]) else 1
+                prev = close - sign * diff if close is not None and diff is not None else None
+                prices[r[0].strip()] = {"name": r[1].strip(), "close": close,
+                                        "volume": num(r[2]), "amount": num(r[4]),
+                                        "change_pct": round(sign * diff / prev * 100, 2) if prev and diff is not None else None}
     if breadth is None and not prices:
         return None
     return {"breadth": breadth, "turnover": turnover, "prices": prices}
@@ -247,6 +251,117 @@ def short_screen(prices, days=None):
             "note": "空方觀察：投信連賣/棄養＋土洋同賣＋法人累計賣超，技術面跌破月線/季線與相對弱勢加分；分點集中度公開資料取不到，以法人累計賣超近似。用於避開接刀、觀察棄養末端，非投資建議、非放空建議。"}
 
 
+
+def sector_flow(ds):
+    d = get_json(f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date={ds}&type=IND&response=json")
+    if d.get("stat") != "OK":
+        return None
+    rows = []
+    for t in d.get("tables", []):
+        if "價格指數(臺灣證券交易所)" in (t.get("title") or ""):
+            for r in t.get("data", []):
+                if r[0].endswith("類指數") and "塑膠化工" not in r[0] and "機電" not in r[0] and "水泥窯製" not in r[0]:
+                    rows.append({"name": r[0].replace("類指數", ""), "change_pct": num(r[4])})
+            break
+    rows = [r for r in rows if r["change_pct"] is not None]
+    rows.sort(key=lambda x: -x["change_pct"])
+    return {"top": rows[:8], "bottom": rows[-5:][::-1]} if rows else None
+
+
+def inst_rankings(ds, prices):
+    d = get_json(f"https://www.twse.com.tw/rwd/zh/fund/T86?date={ds}&selectType=ALLBUT0999&response=json")
+    if d.get("stat") != "OK" or not d.get("data"):
+        return None
+    rows = []
+    for r in d["data"]:
+        code = r[0].strip()
+        if code.startswith("00") or not code[:1].isdigit():
+            continue
+        close = (prices or {}).get(code, {}).get("close")
+        rows.append({"code": code, "name": r[1].strip(),
+                     "foreign_lots": round(((num(r[4]) or 0) + (num(r[7]) or 0)) / 1000),
+                     "trust_lots": round((num(r[10]) or 0) / 1000),
+                     "foreign_yi": round(((num(r[4]) or 0) + (num(r[7]) or 0)) * close / 1e8, 1) if close else None,
+                     "trust_yi": round((num(r[10]) or 0) * close / 1e8, 1) if close else None})
+    def rank(key, reverse):
+        rs = [r for r in rows if r[key] is not None]
+        rs.sort(key=lambda x: x[key], reverse=reverse)
+        return rs[:8]
+    return {"foreign_buy": rank("foreign_yi", True), "foreign_sell": rank("foreign_yi", False),
+            "trust_buy": rank("trust_yi", True), "trust_sell": rank("trust_yi", False)}
+
+
+def turnover_ranking(prices):
+    rows = [{"code": c, "name": v["name"], "close": v.get("close"),
+             "change_pct": v.get("change_pct"), "amount_yi": round(v["amount"] / 1e8, 1)}
+            for c, v in (prices or {}).items()
+            if v.get("amount") and not c.startswith("00") and c[:1].isdigit()]
+    rows.sort(key=lambda x: -x["amount_yi"])
+    return rows[:10] or None
+
+
+def margin_info(ds):
+    d = get_json(f"https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={ds}&selectType=ALL&response=json")
+    if d.get("stat") != "OK":
+        return None
+    for t in d.get("tables", []):
+        if "信用交易統計" in (t.get("title") or ""):
+            for r in t.get("data", []):
+                if r[0].startswith("融資金額"):
+                    prev, today = num(r[4]), num(r[5])  # 仟元
+                    return {"balance_yi": round(today / 1e5, 1) if today else None,
+                            "change_yi": round((today - prev) / 1e5, 1) if today and prev else None}
+    return None
+
+
+def futures_foreign(ds):
+    """期交所三大法人台指期未平倉（CSV, Big5）。回傳外資淨未平倉口數與前一日變化。"""
+    def fetch(day):
+        url = ("https://www.taifex.com.tw/cht/3/futContractsDateDown?queryStartDate="
+               + day.strftime("%Y/%m/%d") + "&queryEndDate=" + day.strftime("%Y/%m/%d")
+               + "&commodityId=TXF")
+        req = urllib.request.Request(url, headers=H)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            text = r.read().decode("big5", "ignore")
+        for line in text.splitlines()[1:]:
+            cols = line.split(",")
+            if len(cols) >= 14 and "外資" in cols[2]:
+                return num(cols[13])  # 多空未平倉口數淨額
+        return None
+    day = datetime.strptime(ds, "%Y%m%d").date()
+    cur = fetch(day)
+    if cur is None:
+        return None
+    prev, d2 = None, day
+    for _ in range(7):
+        d2 -= timedelta(days=1)
+        try:
+            prev = fetch(d2)
+        except Exception:
+            prev = None
+        if prev is not None:
+            break
+    return {"net_oi": int(cur), "change": int(cur - prev) if prev is not None else None,
+            "prev_date": d2.strftime("%Y-%m-%d") if prev is not None else None}
+
+
+def money_flow(ds, prices):
+    flow = {"date": f"{ds[:4]}-{ds[4:6]}-{ds[6:]}",
+            "note": "類股漲跌幅為證交所類指數；法人買賣超金額以張數×收盤價估算；成交值為證交所每日收盤行情。"}
+    for key, fn in [("sectors", lambda: sector_flow(ds)),
+                    ("inst_rank", lambda: inst_rankings(ds, prices)),
+                    ("turnover_top", lambda: turnover_ranking(prices)),
+                    ("futures", lambda: futures_foreign(ds))]:
+        try:
+            flow[key] = fn()
+        except Exception:
+            flow[key] = None
+    mds, margin = latest_trading_day(margin_info)
+    flow["margin"] = margin
+    flow["margin_date"] = f"{mds[:4]}-{mds[4:6]}-{mds[6:]}" if mds else None
+    return flow
+
+
 def yahoo_mas(symbol):
     url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
            + urllib.parse.quote(symbol) + "?range=6mo&interval=1d")
@@ -288,6 +403,11 @@ def main():
     except Exception:
         data["screen"] = None
         data["short_screen"] = None
+    try:
+        fds = ds2 or ds
+        data["money_flow"] = money_flow(fds, bp["prices"] if bp else {}) if fds else None
+    except Exception:
+        data["money_flow"] = None
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     print("wrote", OUT, data["updated_at"],

@@ -18,13 +18,15 @@ h2{font-size:18px;margin:0 0 8px;color:#8ecbff}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:6px 4px;border-bottom:1px solid #262c4d;text-align:left}
 .sig{color:#c6cbe6;font-size:13px}
+h3{font-size:15px;margin:14px 0 4px;color:#c6cbe6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
 footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
 </style>
 </head>
 <body>
 <main>
 <h1>📊 台股盤勢</h1>
-<div class="sub">GitHub 版每小時自動更新；即時版（盤中 10 秒）在 Muse 小工具。</div>
+<div class="sub">GitHub 版資料由更新程式抓取證交所／期交所公開資料；即時版（盤中 10 秒）在 Muse 小工具。</div>
 <div id="app" class="muted">載入中…</div>
 <footer id="foot"></footer>
 </main>
@@ -68,6 +70,29 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
         <td class="sig">${p.signals.join("、")}；投信5日 ${fmt(p.trust_lots_5d)} 張</td></tr>`).join("")+
       `</table><div class="sig" style="margin-top:8px">${d.short_screen.note}</div></div>`;
   }
+
+  let flow="";
+  const mf=d.money_flow;
+  if(mf){
+    const secRows=a=>(a||[]).map(x=>`<div class="row"><span>${x.name}</span><span class="${cls(x.change_pct)}">${sign(x.change_pct)}%</span></div>`).join("");
+    const rankRows=(a,key,lots)=>`<table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr>`+(a||[]).map(x=>
+      `<tr><td>${x.name} ${x.code}</td><td class="${cls(x[key])}">${x[key]>0?"+":""}${fmt(x[key],1)} 億</td><td>${fmt(x[lots])} 張</td></tr>`).join("")+"</table>";
+    const ir=mf.inst_rank||{};
+    flow=`<div class="card"><h2>今天資金往哪裡走（${mf.date}）</h2>
+      <h3>類股漲跌幅（資金流入／流出）</h3><div class="grid"><div>${secRows(mf.sectors?.top)}</div><div>${secRows(mf.sectors?.bottom)}</div></div>
+      <h3>外資買超前段（估算金額）</h3>${rankRows(ir.foreign_buy,"foreign_yi","foreign_lots")}
+      <h3>外資賣超前段</h3>${rankRows(ir.foreign_sell,"foreign_yi","foreign_lots")}
+      <h3>投信買超前段</h3>${rankRows(ir.trust_buy,"trust_yi","trust_lots")}
+      <h3>投信賣超前段</h3>${rankRows(ir.trust_sell,"trust_yi","trust_lots")}
+      <h3>成交值排行（錢最集中的股票）</h3><table><tr><th>股票</th><th>成交值</th><th>漲跌</th></tr>`+
+      (mf.turnover_top||[]).map(x=>`<tr><td>${x.name} ${x.code}</td><td>${fmt(x.amount_yi,1)} 億</td><td class="${cls(x.change_pct)}">${sign(x.change_pct)}%</td></tr>`).join("")+
+      `</table>
+      <h3>籌碼溫度</h3>
+      <div class="row"><span>漲停／跌停家數</span><span>${up?up.limit:"—"} 檔／${dn?dn.limit:"—"} 檔</span></div>
+      <div class="row"><span>融資餘額（${mf.margin_date||"—"}）</span><span class="${cls(mf.margin?.change_yi)}">${mf.margin?fmt(mf.margin.balance_yi,1)+" 億（"+(mf.margin.change_yi>0?"+":"")+fmt(mf.margin.change_yi,1)+" 億）":"—"}</span></div>
+      <div class="row"><span>外資台指期未平倉</span><span class="${cls(mf.futures?.net_oi)}">${mf.futures?(mf.futures.net_oi<0?"淨空單 ":"淨多單 ")+fmt(Math.abs(mf.futures.net_oi))+" 口（較前日 "+(mf.futures.change>0?"+":"")+fmt(mf.futures.change)+" 口）":"—"}</span></div>
+      <div class="sig" style="margin-top:8px">${mf.note}融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>`;
+  }
   document.getElementById("app").innerHTML=`
   <div class="card">
     <div class="muted">加權指數</div>
@@ -90,6 +115,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
     <div class="row"><span>投信</span><span class="${cls(d.institutions?.trust)}">${yi(d.institutions?.trust)}</span></div>
     <div class="row"><span>自營商</span><span class="${cls(d.institutions?.dealer)}">${yi(d.institutions?.dealer)}</span></div>
   </div>
+  ${flow}
   ${picks}
   ${shorts}`;
   document.getElementById("foot").textContent=
