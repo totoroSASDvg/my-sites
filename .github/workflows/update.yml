@@ -1,0 +1,29 @@
+name: 自動更新
+on:
+  schedule:
+    - cron: "38 12 * * * 1-5"   # 平日台北時間 20:38：抓阮慕驊最新觀點＋檢查免費電視網站連結＋台股盤勢
+    - cron: "5 1-7 * * 1-5"   # 平日台北時間 09:05–15:05 每小時：更新台股盤勢
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 自動抓取阮慕驊最新觀點
+        run: python ruan-muhua/scripts/update_ruan.py
+      - name: 檢查免費電視網站連結
+        run: python free-tv/scripts/check_links.py
+      - name: 更新台股盤勢資料
+        run: python taiwan-market/scripts/update_market.py
+      - name: 有變化就自動提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ruan-muhua/data.json free-tv/status.json taiwan-market/data.json
+          git diff --cached --quiet || git commit -m "chore: 自動更新 $(date +%F)"
+          git push
