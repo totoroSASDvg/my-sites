@@ -95,7 +95,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 108528,
-    "foreign_lots_5d": -116892
+    "foreign_lots_5d": -116892,
+    "change_pct": 0.34
    },
    {
     "code": "2883",
@@ -107,7 +108,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 70294,
-    "foreign_lots_5d": -67631
+    "foreign_lots_5d": -67631,
+    "change_pct": -0.19
    },
    {
     "code": "2382",
@@ -120,7 +122,8 @@
      "土洋同買4天"
     ],
     "trust_lots_5d": 3577,
-    "foreign_lots_5d": 615
+    "foreign_lots_5d": 615,
+    "change_pct": 2.13
    },
    {
     "code": "3702",
@@ -132,7 +135,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 17489,
-    "foreign_lots_5d": -16348
+    "foreign_lots_5d": -16348,
+    "change_pct": 5.72
    },
    {
     "code": "2451",
@@ -145,7 +149,8 @@
      "土洋同買2天"
     ],
     "trust_lots_5d": 1869,
-    "foreign_lots_5d": -282
+    "foreign_lots_5d": -282,
+    "change_pct": 9.82
    },
    {
     "code": "2412",
@@ -158,7 +163,8 @@
      "土洋同買4天"
     ],
     "trust_lots_5d": 6850,
-    "foreign_lots_5d": 8985
+    "foreign_lots_5d": 8985,
+    "change_pct": 0.58
    },
    {
     "code": "2884",
@@ -170,7 +176,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 8103,
-    "foreign_lots_5d": -26081
+    "foreign_lots_5d": -26081,
+    "change_pct": -0.53
    },
    {
     "code": "2474",
@@ -183,7 +190,8 @@
      "土洋同買3天"
     ],
     "trust_lots_5d": 1301,
-    "foreign_lots_5d": 177
+    "foreign_lots_5d": 177,
+    "change_pct": 2.47
    },
    {
     "code": "9910",
@@ -196,7 +204,8 @@
      "土洋同買3天"
     ],
     "trust_lots_5d": 1026,
-    "foreign_lots_5d": 213
+    "foreign_lots_5d": 213,
+    "change_pct": -0.56
    },
    {
     "code": "2603",
@@ -208,7 +217,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 11500,
-    "foreign_lots_5d": -17924
+    "foreign_lots_5d": -17924,
+    "change_pct": -1.42
    },
    {
     "code": "2890",
@@ -220,7 +230,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 29121,
-    "foreign_lots_5d": -46878
+    "foreign_lots_5d": -46878,
+    "change_pct": -2.81
    },
    {
     "code": "6285",
@@ -232,7 +243,8 @@
      "投信連買5天（認養）"
     ],
     "trust_lots_5d": 9077,
-    "foreign_lots_5d": -4335
+    "foreign_lots_5d": -4335,
+    "change_pct": 9.93
    }
   ],
   "note": "簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。"
@@ -254,7 +266,8 @@
      "跌破季線"
     ],
     "trust_lots_5d": -2908,
-    "foreign_lots_5d": -7655
+    "foreign_lots_5d": -7655,
+    "change_pct": 7.01
    },
    {
     "code": "4958",
@@ -269,7 +282,8 @@
      "相對弱勢（5日-19.7% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -13939,
-    "foreign_lots_5d": 18033
+    "foreign_lots_5d": 18033,
+    "change_pct": 5.57
    },
    {
     "code": "2449",
@@ -285,7 +299,8 @@
      "相對弱勢（5日-11.3% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -6267,
-    "foreign_lots_5d": 3981
+    "foreign_lots_5d": 3981,
+    "change_pct": 3.64
    },
    {
     "code": "4763",
@@ -300,7 +315,8 @@
      "相對弱勢（5日-11.5% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -12109,
-    "foreign_lots_5d": 11791
+    "foreign_lots_5d": 11791,
+    "change_pct": 4.91
    },
    {
     "code": "3711",
@@ -315,7 +331,8 @@
      "跌破季線"
     ],
     "trust_lots_5d": -7698,
-    "foreign_lots_5d": 1917
+    "foreign_lots_5d": 1917,
+    "change_pct": 1.97
    },
    {
     "code": "3037",
@@ -330,7 +347,8 @@
      "相對弱勢（5日-10.9% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -7372,
-    "foreign_lots_5d": 6962
+    "foreign_lots_5d": 6962,
+    "change_pct": 5.85
    },
    {
     "code": "2368",
@@ -345,7 +363,8 @@
      "相對弱勢（5日-12.2% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -13380,
-    "foreign_lots_5d": 10971
+    "foreign_lots_5d": 10971,
+    "change_pct": 4.82
    },
    {
     "code": "4915",
@@ -359,7 +378,8 @@
      "跌破季線"
     ],
     "trust_lots_5d": -8461,
-    "foreign_lots_5d": 7278
+    "foreign_lots_5d": 7278,
+    "change_pct": 3.58
    },
    {
     "code": "2352",
@@ -374,7 +394,8 @@
      "跌破季線"
     ],
     "trust_lots_5d": -312,
-    "foreign_lots_5d": -154
+    "foreign_lots_5d": -154,
+    "change_pct": 2.65
    },
    {
     "code": "8046",
@@ -389,7 +410,8 @@
      "相對弱勢（5日-22.5% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -9408,
-    "foreign_lots_5d": 12860
+    "foreign_lots_5d": 12860,
+    "change_pct": 4.03
    },
    {
     "code": "2404",
@@ -404,7 +426,8 @@
      "相對弱勢（5日-7.5% vs 大盤-5.4%）"
     ],
     "trust_lots_5d": -1963,
-    "foreign_lots_5d": 1221
+    "foreign_lots_5d": 1221,
+    "change_pct": 1.77
    },
    {
     "code": "2211",
@@ -418,7 +441,8 @@
      "跌破季線"
     ],
     "trust_lots_5d": -4171,
-    "foreign_lots_5d": 2866
+    "foreign_lots_5d": 2866,
+    "change_pct": 2.86
    }
   ],
   "note": "空方觀察：投信連賣/棄養＋土洋同賣＋法人累計賣超，技術面跌破月線/季線與相對弱勢加分；分點集中度公開資料取不到，以法人累計賣超近似。用於避開接刀、觀察棄養末端，非投資建議、非放空建議。"

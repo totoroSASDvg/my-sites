@@ -5,22 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>台股盤勢（GitHub 版）</title>
 <style>
-body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#0f1220;color:#eef}
-main{max-width:760px;margin:auto;padding:28px 18px 48px}
-h1{font-size:26px;margin:0 0 4px}
-.sub{color:#9aa3c7;font-size:14px;margin-bottom:18px}
-.card{background:#1a1f36;border:1px solid #2a3157;border-radius:14px;padding:16px 18px;margin:12px 0}
-.big{font-size:42px;font-weight:700;line-height:1.1}
-.up{color:#ff6b6b}.down{color:#4ade80}.muted{color:#9aa3c7}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #262c4d;font-size:16px}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;margin:0;background:#f3f5f7;color:#1c2333}
+main{max-width:760px;margin:auto;padding:22px 14px 44px}
+h1{font-size:25px;margin:0 0 4px}
+.sub{color:#7a8499;font-size:13px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 4px rgba(20,30,60,.07)}
+.big{font-size:42px;font-weight:800;line-height:1.1}
+.up{color:#e5484d}.down{color:#15945f}.muted{color:#7a8499}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #eef1f5;font-size:15px}
 .row:last-child{border-bottom:none}
-h2{font-size:18px;margin:0 0 8px;color:#8ecbff}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:6px 4px;border-bottom:1px solid #262c4d;text-align:left}
-.sig{color:#c6cbe6;font-size:13px}
-h3{font-size:15px;margin:14px 0 4px;color:#c6cbe6}
+.row span:last-child{text-align:right}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:15px;margin:16px 0 6px;color:#3c465c}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #eef1f5;text-align:left}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+.sig{color:#7a8499;font-size:12px;margin-top:8px;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
-footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
+.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.inst .cell{background:#f7f9fb;border-radius:12px;padding:12px 8px;text-align:center}
+.inst .who{color:#7a8499;font-size:13px;margin-bottom:4px}
+.inst .amt{font-size:18px;font-weight:700}
+.toggle{display:flex;background:#e9edf2;border-radius:999px;padding:4px;margin:4px 0 12px}
+.toggle button{flex:1;border:none;background:transparent;padding:9px;border-radius:999px;font-size:16px;font-weight:700;color:#5b657a;cursor:pointer}
+.toggle button.on{background:#e5484d;color:#fff;box-shadow:0 2px 6px rgba(229,72,77,.35)}
+.pick{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eef1f5}
+.pick:last-child{border-bottom:none}
+.score{flex:0 0 52px;height:52px;border:2.5px solid #e5484d;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e5484d}
+.score b{font-size:18px;line-height:1}.score i{font-style:normal;font-size:10px}
+.pick .body{flex:1;min-width:0}
+.pick .top{display:flex;justify-content:space-between;gap:10px}
+.pick .name{font-size:17px;font-weight:700}.pick .code{color:#9aa3b5;font-weight:500;font-size:14px}
+.pick .px{text-align:right;font-weight:700;font-size:16px;white-space:nowrap}
+.pick .px .pct{display:block;font-size:13px;font-weight:600}
+.tags{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:#e5f4ec;color:#137a4b;font-size:12px;padding:3px 8px;border-radius:6px}
+.tag.short{background:#fdecec;color:#c93a3f}
+footer{color:#7a8499;font-size:12px;margin-top:18px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -31,7 +53,7 @@ footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
   <div class="card">
     <div class="muted">加權指數</div>
     <div class="big">36,866.52</div>
-    <div class="up" style="font-size:18px">+764.46（+2.12%）</div>
+    <div class="up" style="font-size:18px;font-weight:700">+764.46（+2.12%）</div>
     <div class="row"><span>上方關卡</span><span>37,759 跳空缺口上緣，差 892 點</span></div>
     <div class="row"><span>下方關卡</span><span>36,744 12/11 低點，守 +123 點</span></div>
     <div class="row"><span>均線</span><span>5日 37,645／20日 39,062／60日 43,724（在月線之下）</span></div>
@@ -44,57 +66,104 @@ footer{color:#9aa3c7;font-size:13px;margin-top:20px;line-height:1.7}
     <div class="row"><span>台積電均線</span><span>5日 2,038／20日 2,143／60日 2,315（在月線之下）</span></div>
     <div class="row"><span>0050</span><span class="up">86.50（+1.76%）</span></div>
   </div>
-  <div class="card"><h2>三大法人（2026-12-16）</h2>
-    <div class="row"><span>外資</span><span class="up">買超 0.6 億</span></div>
-    <div class="row"><span>投信</span><span class="up">買超 9.2 億</span></div>
-    <div class="row"><span>自營商</span><span class="up">買超 33.7 億</span></div>
-  </div>
+  <div class="card"><h2>三大法人（2026-12-16）</h2><div class="inst">
+    <div class="cell"><div class="who">外資</div><div class="amt up">買超 0.6 億</div></div>
+    <div class="cell"><div class="who">投信</div><div class="amt up">買超 9.2 億</div></div>
+    <div class="cell"><div class="who">自營商</div><div class="amt up">買超 33.7 億</div></div>
+  </div></div>
   <div class="card"><h2>今天資金往哪裡走（2026-12-16）</h2>
       <h3>類股漲跌幅（資金流入／流出）</h3><div class="grid"><div><div class="row"><span>電子零組件</span><span class="up">+4.79%</span></div><div class="row"><span>電子通路</span><span class="up">+4.71%</span></div><div class="row"><span>光電</span><span class="up">+4.55%</span></div><div class="row"><span>電腦及週邊設備</span><span class="up">+4.51%</span></div><div class="row"><span>電機機械</span><span class="up">+3.84%</span></div><div class="row"><span>塑膠</span><span class="up">+3.81%</span></div><div class="row"><span>電器電纜</span><span class="up">+2.58%</span></div><div class="row"><span>綠能環保</span><span class="up">+2.54%</span></div></div><div><div class="row"><span>玻璃陶瓷</span><span class="down">-1.21%</span></div><div class="row"><span>航運</span><span class="down">-1.00%</span></div><div class="row"><span>食品</span><span class="down">-0.84%</span></div><div class="row"><span>貿易百貨</span><span class="down">-0.77%</span></div><div class="row"><span>運動休閒</span><span class="down">-0.64%</span></div></div></div>
       <h3>外資買超前段（估算金額）</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>鴻海 2317</td><td class="up">+25.8 億</td><td>12,154 張</td></tr><tr><td>瑞昱 2379</td><td class="up">+20.2 億</td><td>3,024 張</td></tr><tr><td>貿聯-KY 3665</td><td class="up">+18.0 億</td><td>1,428 張</td></tr><tr><td>景碩 3189</td><td class="up">+17.1 億</td><td>4,210 張</td></tr><tr><td>台達電 2308</td><td class="up">+17.0 億</td><td>1,755 張</td></tr><tr><td>中信金 2891</td><td class="up">+15.4 億</td><td>28,269 張</td></tr><tr><td>聯電 2303</td><td class="up">+14.6 億</td><td>17,684 張</td></tr><tr><td>聯發科 2454</td><td class="up">+13.4 億</td><td>381 張</td></tr></table>
       <h3>外資賣超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>台積電 2330</td><td class="down">-65.2 億</td><td>-3,230 張</td></tr><tr><td>健策 3653</td><td class="down">-28.5 億</td><td>-569 張</td></tr><tr><td>緯穎 6669</td><td class="down">-24.5 億</td><td>-1,627 張</td></tr><tr><td>長榮 2603</td><td class="down">-19.4 億</td><td>-7,961 張</td></tr><tr><td>台光電 2383</td><td class="down">-17.7 億</td><td>-468 張</td></tr><tr><td>文曄 3036</td><td class="down">-13.9 億</td><td>-7,826 張</td></tr><tr><td>華通 2313</td><td class="down">-12.3 億</td><td>-7,056 張</td></tr><tr><td>大聯大 3702</td><td class="down">-11.6 億</td><td>-13,972 張</td></tr></table>
       <h3>投信買超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>緯穎 6669</td><td class="up">+28.4 億</td><td>1,885 張</td></tr><tr><td>大聯大 3702</td><td class="up">+12.9 億</td><td>15,482 張</td></tr><tr><td>文曄 3036</td><td class="up">+12.8 億</td><td>7,221 張</td></tr><tr><td>技嘉 2376</td><td class="up">+12.7 億</td><td>5,735 張</td></tr><tr><td>台新新光金 2887</td><td class="up">+12.1 億</td><td>41,385 張</td></tr><tr><td>長榮 2603</td><td class="up">+12.0 億</td><td>4,947 張</td></tr><tr><td>健策 3653</td><td class="up">+11.8 億</td><td>237 張</td></tr><tr><td>凱基金 2883</td><td class="up">+10.8 億</td><td>40,020 張</td></tr></table>
       <h3>投信賣超前段</h3><table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr><tr><td>中信金 2891</td><td class="down">-26.1 億</td><td>-47,762 張</td></tr><tr><td>景碩 3189</td><td class="down">-23.5 億</td><td>-5,796 張</td></tr><tr><td>瑞昱 2379</td><td class="down">-20.3 億</td><td>-3,030 張</td></tr><tr><td>國巨* 2327</td><td class="down">-14.1 億</td><td>-4,184 張</td></tr><tr><td>貿聯-KY 3665</td><td class="down">-13.5 億</td><td>-1,070 張</td></tr><tr><td>金像電 2368</td><td class="down">-11.2 億</td><td>-1,708 張</td></tr><tr><td>日月光投控 3711</td><td class="down">-10.6 億</td><td>-2,164 張</td></tr><tr><td>欣興 3037</td><td class="down">-9.0 億</td><td>-1,509 張</td></tr></table>
-      <h3>成交值排行（錢最集中的股票）</h3><table><tr><th>股票</th><th>成交值</th><th>漲跌</th></tr><tr><td>台積電 2330</td><td>821.6 億</td><td class="up">+1.00%</td></tr><tr><td>聯發科 2454</td><td>448.5 億</td><td class="up">+4.62%</td></tr><tr><td>世芯-KY 3661</td><td>289.8 億</td><td class="up">+9.90%</td></tr><tr><td>欣興 3037</td><td>247.4 億</td><td class="up">+5.85%</td></tr><tr><td>創意 3443</td><td>222.4 億</td><td class="up">+9.99%</td></tr><tr><td>台光電 2383</td><td>212.7 億</td><td class="up">+6.34%</td></tr><tr><td>南亞 1303</td><td>211.1 億</td><td class="up">+5.09%</td></tr><tr><td>景碩 3189</td><td>209.3 億</td><td class="up">+4.37%</td></tr><tr><td>台達電 2308</td><td>194.3 億</td><td class="up">+5.66%</td></tr><tr><td>南亞科 2408</td><td>187.4 億</td><td class="up">+7.72%</td></tr></table>
-      <h3>籌碼溫度</h3>
+      <h3>成交值排行（錢最集中的股票）</h3><table><tr><th>股票</th><th>成交值</th><th>漲跌</th></tr><tr><td>台積電 2330</td><td>821.6 億</td><td class="up">+1.00%</td></tr><tr><td>聯發科 2454</td><td>448.5 億</td><td class="up">+4.62%</td></tr><tr><td>世芯-KY 3661</td><td>289.8 億</td><td class="up">+9.90%</td></tr><tr><td>欣興 3037</td><td>247.4 億</td><td class="up">+5.85%</td></tr><tr><td>創意 3443</td><td>222.4 億</td><td class="up">+9.99%</td></tr><tr><td>台光電 2383</td><td>212.7 億</td><td class="up">+6.34%</td></tr><tr><td>南亞 1303</td><td>211.1 億</td><td class="up">+5.09%</td></tr><tr><td>景碩 3189</td><td>209.3 億</td><td class="up">+4.37%</td></tr><tr><td>台達電 2308</td><td>194.3 億</td><td class="up">+5.66%</td></tr><tr><td>南亞科 2408</td><td>187.4 億</td><td class="up">+7.72%</td></tr></table><h3>籌碼溫度</h3>
       <div class="row"><span>漲停／跌停家數</span><span>30 檔／0 檔</span></div>
       <div class="row"><span>融資餘額（2026-12-15）</span><span class="down">4,180.5 億（-16.1 億）</span></div>
-      <div class="row"><span>外資台指期未平倉</span><span class="down">淨空單 99,571 口（較前日 -6,142 口）</span></div>
-      <div class="sig" style="margin-top:8px">類股漲跌幅為證交所類指數；法人買賣超金額以張數×收盤價估算；成交值為證交所每日收盤行情。融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>
-  <div class="card"><h2>技籌選股觀察（簡化版，2026-12-16）</h2><table>
-      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr><tr><td>台新新光金 2887</td><td>100</td><td>29.35</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 108,528 張</td></tr><tr><td>凱基金 2883</td><td>100</td><td>26.90</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 70,294 張</td></tr><tr><td>廣達 2382</td><td>100</td><td>264.00</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買4天；投信5日 3,577 張</td></tr><tr><td>大聯大 3702</td><td>100</td><td>83.20</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 17,489 張</td></tr><tr><td>創見 2451</td><td>100</td><td>240.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買2天；投信5日 1,869 張</td></tr><tr><td>中華電 2412</td><td>100</td><td>173.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買4天；投信5日 6,850 張</td></tr><tr><td>玉山金 2884</td><td>100</td><td>37.40</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 8,103 張</td></tr><tr><td>可成 2474</td><td>100</td><td>207.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買3天；投信5日 1,301 張</td></tr><tr><td>豐泰 9910</td><td>100</td><td>53.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）、土洋同買3天；投信5日 1,026 張</td></tr><tr><td>長榮 2603</td><td>100</td><td>243.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 11,500 張</td></tr><tr><td>永豐金 2890</td><td>100</td><td>34.65</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 29,121 張</td></tr><tr><td>啟碁 6285</td><td>98</td><td>232.50</td>
-        <td class="sig">投信近5日買超5天、投信連買5天（認養）；投信5日 9,077 張</td></tr></table><div class="sig" style="margin-top:8px">簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。</div></div>
-  <div class="card"><h2>空方觀察（技籌反向，2026-12-16）</h2>
-      <div class="sig" style="margin-bottom:8px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div><table>
-      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr><tr><td>力積電 6770</td><td>78</td><td>47.30</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣4天、跌破月線、跌破季線；投信5日 -2,908 張</td></tr><tr><td>臻鼎-KY 4958</td><td>74</td><td>284.50</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-19.7% vs 大盤-5.4%）；投信5日 -13,939 張</td></tr><tr><td>京元電子 2449</td><td>74</td><td>156.50</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線、相對弱勢（5日-11.3% vs 大盤-5.4%）；投信5日 -6,267 張</td></tr><tr><td>材料*-KY 4763</td><td>73</td><td>29.90</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-11.5% vs 大盤-5.4%）；投信5日 -12,109 張</td></tr><tr><td>日月光投控 3711</td><td>71</td><td>492.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線；投信5日 -7,698 張</td></tr><tr><td>欣興 3037</td><td>70</td><td>597.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-10.9% vs 大盤-5.4%）；投信5日 -7,372 張</td></tr><tr><td>金像電 2368</td><td>69</td><td>653.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-12.2% vs 大盤-5.4%）；投信5日 -13,380 張</td></tr><tr><td>致伸 4915</td><td>67</td><td>41.95</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線；投信5日 -8,461 張</td></tr><tr><td>佳世達 2352</td><td>66</td><td>25.15</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、土洋同賣2天、跌破月線、跌破季線；投信5日 -312 張</td></tr><tr><td>南電 8046</td><td>66</td><td>503.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-22.5% vs 大盤-5.4%）；投信5日 -9,408 張</td></tr><tr><td>漢唐 2404</td><td>66</td><td>862.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線、相對弱勢（5日-7.5% vs 大盤-5.4%）；投信5日 -1,963 張</td></tr><tr><td>長榮鋼 2211</td><td>64</td><td>72.00</td>
-        <td class="sig">投信近5日賣超5天、投信連賣5天（棄養）、跌破月線、跌破季線；投信5日 -4,171 張</td></tr></table><div class="sig" style="margin-top:8px">空方觀察：投信連賣/棄養＋土洋同賣＋法人累計賣超，技術面跌破月線/季線與相對弱勢加分；分點集中度公開資料取不到，以法人累計賣超近似。用於避開接刀、觀察棄養末端，非投資建議、非放空建議。</div></div></div>
+      <div class="row"><span>外資台指期未平倉</span><span>淨空單 99,571 口（較前日 加空 6,142 口）</span></div>
+      <div class="sig">類股漲跌幅為證交所類指數；法人買賣超金額以張數×收盤價估算；成交值為證交所每日收盤行情。融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>
+  <div class="card"><h2>無聊詹技籌選股（2026-12-16）</h2>
+    <div class="toggle"><button id="btnLong" class="on" onclick="showSide(false)">多方選股</button>
+    <button id="btnShort" onclick="showSide(true)">空方選股</button></div>
+    <div id="longList"><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">台新新光金 <span class="code">2887</span></div>
+  <div class="px">29.35<span class="pct up">+0.34%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 108,528 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">凱基金 <span class="code">2883</span></div>
+  <div class="px">26.90<span class="pct down">-0.19%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 70,294 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">廣達 <span class="code">2382</span></div>
+  <div class="px">264.00<span class="pct up">+2.13%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">土洋同買4天</span><span class="tag">投信5日 3,577 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">大聯大 <span class="code">3702</span></div>
+  <div class="px">83.20<span class="pct up">+5.72%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 17,489 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">創見 <span class="code">2451</span></div>
+  <div class="px">240.50<span class="pct up">+9.82%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">土洋同買2天</span><span class="tag">投信5日 1,869 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">中華電 <span class="code">2412</span></div>
+  <div class="px">173.50<span class="pct up">+0.58%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">土洋同買4天</span><span class="tag">投信5日 6,850 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">玉山金 <span class="code">2884</span></div>
+  <div class="px">37.40<span class="pct down">-0.53%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 8,103 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">可成 <span class="code">2474</span></div>
+  <div class="px">207.50<span class="pct up">+2.47%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">土洋同買3天</span><span class="tag">投信5日 1,301 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">豐泰 <span class="code">9910</span></div>
+  <div class="px">53.50<span class="pct down">-0.56%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">土洋同買3天</span><span class="tag">投信5日 1,026 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">長榮 <span class="code">2603</span></div>
+  <div class="px">243.50<span class="pct down">-1.42%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 11,500 張</span></div></div></div><div class="pick"><div class="score"><b>100</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">永豐金 <span class="code">2890</span></div>
+  <div class="px">34.65<span class="pct down">-2.81%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 29,121 張</span></div></div></div><div class="pick"><div class="score"><b>98</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">啟碁 <span class="code">6285</span></div>
+  <div class="px">232.50<span class="pct up">+9.93%</span></div></div>
+  <div class="tags"><span class="tag">投信近5日買超5天</span><span class="tag">投信連買5天（認養）</span><span class="tag">投信5日 9,077 張</span></div></div></div></div>
+    <div id="shortList" style="display:none"><div class="sig" style="margin:0 0 6px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div><div class="pick"><div class="score"><b>78</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">力積電 <span class="code">6770</span></div>
+  <div class="px">47.30<span class="pct up">+7.01%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">土洋同賣4天</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">投信5日 -2,908 張</span></div></div></div><div class="pick"><div class="score"><b>74</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">臻鼎-KY <span class="code">4958</span></div>
+  <div class="px">284.50<span class="pct up">+5.57%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-19.7% vs 大盤-5.4%）</span><span class="tag short">投信5日 -13,939 張</span></div></div></div><div class="pick"><div class="score"><b>74</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">京元電子 <span class="code">2449</span></div>
+  <div class="px">156.50<span class="pct up">+3.64%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">土洋同賣2天</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-11.3% vs 大盤-5.4%）</span><span class="tag short">投信5日 -6,267 張</span></div></div></div><div class="pick"><div class="score"><b>73</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">材料*-KY <span class="code">4763</span></div>
+  <div class="px">29.90<span class="pct up">+4.91%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-11.5% vs 大盤-5.4%）</span><span class="tag short">投信5日 -12,109 張</span></div></div></div><div class="pick"><div class="score"><b>71</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">日月光投控 <span class="code">3711</span></div>
+  <div class="px">492.00<span class="pct up">+1.97%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">土洋同賣2天</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">投信5日 -7,698 張</span></div></div></div><div class="pick"><div class="score"><b>70</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">欣興 <span class="code">3037</span></div>
+  <div class="px">597.00<span class="pct up">+5.85%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-10.9% vs 大盤-5.4%）</span><span class="tag short">投信5日 -7,372 張</span></div></div></div><div class="pick"><div class="score"><b>69</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">金像電 <span class="code">2368</span></div>
+  <div class="px">653.00<span class="pct up">+4.82%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-12.2% vs 大盤-5.4%）</span><span class="tag short">投信5日 -13,380 張</span></div></div></div><div class="pick"><div class="score"><b>67</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">致伸 <span class="code">4915</span></div>
+  <div class="px">41.95<span class="pct up">+3.58%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">投信5日 -8,461 張</span></div></div></div><div class="pick"><div class="score"><b>66</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">佳世達 <span class="code">2352</span></div>
+  <div class="px">25.15<span class="pct up">+2.65%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">土洋同賣2天</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">投信5日 -312 張</span></div></div></div><div class="pick"><div class="score"><b>66</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">南電 <span class="code">8046</span></div>
+  <div class="px">503.00<span class="pct up">+4.03%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-22.5% vs 大盤-5.4%）</span><span class="tag short">投信5日 -9,408 張</span></div></div></div><div class="pick"><div class="score"><b>66</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">漢唐 <span class="code">2404</span></div>
+  <div class="px">862.00<span class="pct up">+1.77%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">相對弱勢（5日-7.5% vs 大盤-5.4%）</span><span class="tag short">投信5日 -1,963 張</span></div></div></div><div class="pick"><div class="score"><b>64</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">長榮鋼 <span class="code">2211</span></div>
+  <div class="px">72.00<span class="pct up">+2.86%</span></div></div>
+  <div class="tags"><span class="tag short">投信近5日賣超5天</span><span class="tag short">投信連賣5天（棄養）</span><span class="tag short">跌破月線</span><span class="tag short">跌破季線</span><span class="tag short">投信5日 -4,171 張</span></div></div></div></div>
+    <div class="sig">簡化版技籌評分：投信連買/認養＋土洋同買＋法人累計買超；分點集中度公開資料取不到，以法人累計近似。非投資建議。</div></div></div>
 <footer id="foot">資料更新：2026-12-16 17:42:32（Asia/Taipei）。來源：臺灣證券交易所公開資料（mis.twse.com.tw / twse.com.tw），均線由 Yahoo 日線計算。關鍵價位為公開盤勢判讀，非預測、非投資建議。</footer>
 </main>
 <script>
-// 關鍵價位（公開盤勢判讀，可自行修改）
-const LEVELS = [
+const LEVELS=[
   {v:40146,label:"年線附近"},{v:39424,label:"月線（20日）附近"},
   {v:38438,label:"5日線附近（12/11）"},{v:37759,label:"跳空缺口上緣"},
   {v:36744,label:"12/11 低點"},{v:36000,label:"前波低點區"},
@@ -104,42 +173,29 @@ const fmt=(n,d=0)=>n==null?"—":Number(n).toLocaleString("zh-TW",{minimumFracti
 const cls=n=>n==null?"muted":n>0?"up":n<0?"down":"muted";
 const sign=n=>n==null?"—":(n>0?"+":"")+fmt(n,2);
 const yi=n=>n==null?"—":(n>0?"買超 ":"賣超 ")+fmt(Math.abs(n)/1e8,1)+" 億";
+function pickHtml(p,short){
+  const tags=(p.signals||[]).map(s=>`<span class="tag${short?" short":""}">${s}</span>`).join("");
+  return `<div class="pick"><div class="score"><b>${p.score}</b><i>分</i></div>
+  <div class="body"><div class="top"><div class="name">${p.name} <span class="code">${p.code}</span></div>
+  <div class="px">${fmt(p.close,2)}${p.change_pct!=null?`<span class="pct ${cls(p.change_pct)}">${sign(p.change_pct)}%</span>`:""}</div></div>
+  <div class="tags">${tags}<span class="tag${short?" short":""}">投信5日 ${fmt(p.trust_lots_5d)} 張</span></div></div></div>`;
+}
 function render(d){
-  const t=d.taiex||{}, o=d.otc||{}, s=d.tsmc||{}, e=d.etf0050||{};
+  const t=d.taiex||{},o=d.otc||{},s=d.tsmc||{},e=d.etf0050||{};
   const sorted=[...LEVELS].sort((a,b)=>b.v-a.v);
   const above=sorted.filter(l=>t.price!=null&&l.v>t.price).pop();
   const below=sorted.find(l=>t.price!=null&&l.v<t.price);
   const ma=(m,p)=>!m?"—":`5日 ${fmt(m.ma5)}／20日 ${fmt(m.ma20)}／60日 ${fmt(m.ma60)}`+
     (p!=null&&m.ma20!=null?`（${p>=m.ma20?"站上":"在"}月線${p>=m.ma20?"":"之下"}）`:"");
-  const b=d.breadth||{};
-  const up=b["上漲(漲停)"], dn=b["下跌(跌停)"];
-  let picks="";
-  if(d.screen&&d.screen.picks&&d.screen.picks.length){
-    picks=`<div class="card"><h2>技籌選股觀察（簡化版，${d.screen.as_of}）</h2><table>
-      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr>`+
-      d.screen.picks.map(p=>`<tr><td>${p.name} ${p.code}</td><td>${p.score}</td><td>${fmt(p.close,2)}</td>
-        <td class="sig">${p.signals.join("、")}；投信5日 ${fmt(p.trust_lots_5d)} 張</td></tr>`).join("")+
-      `</table><div class="sig" style="margin-top:8px">${d.screen.note}</div></div>`;
-  }else{
-    picks=`<div class="card"><h2>技籌選股觀察</h2><div class="muted">選股名單在 Muse 版更新。</div></div>`;
-  }
-  let shorts="";
-  if(d.short_screen&&d.short_screen.picks&&d.short_screen.picks.length){
-    shorts=`<div class="card"><h2>空方觀察（技籌反向，${d.short_screen.as_of}）</h2>
-      <div class="sig" style="margin-bottom:8px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div><table>
-      <tr><th>股票</th><th>分數</th><th>收盤</th><th>訊號</th></tr>`+
-      d.short_screen.picks.map(p=>`<tr><td>${p.name} ${p.code}</td><td>${p.score}</td><td>${fmt(p.close,2)}</td>
-        <td class="sig">${p.signals.join("、")}；投信5日 ${fmt(p.trust_lots_5d)} 張</td></tr>`).join("")+
-      `</table><div class="sig" style="margin-top:8px">${d.short_screen.note}</div></div>`;
-  }
-
-  let flow="";
-  const mf=d.money_flow;
+  const b=d.breadth||{},up=b["上漲(漲停)"],dn=b["下跌(跌停)"];
+  let flow="";const mf=d.money_flow;
   if(mf){
     const secRows=a=>(a||[]).map(x=>`<div class="row"><span>${x.name}</span><span class="${cls(x.change_pct)}">${sign(x.change_pct)}%</span></div>`).join("");
     const rankRows=(a,key,lots)=>`<table><tr><th>股票</th><th>估算金額</th><th>張數</th></tr>`+(a||[]).map(x=>
       `<tr><td>${x.name} ${x.code}</td><td class="${cls(x[key])}">${x[key]>0?"+":""}${fmt(x[key],1)} 億</td><td>${fmt(x[lots])} 張</td></tr>`).join("")+"</table>";
     const ir=mf.inst_rank||{};
+    const fut=mf.futures?((mf.futures.net_oi<0?"淨空單 ":"淨多單 ")+fmt(Math.abs(mf.futures.net_oi))+" 口（較前日 "+
+      (mf.futures.net_oi<0?(mf.futures.change<0?"加空 ":"減空 "):(mf.futures.change>0?"加多 ":"減多 "))+fmt(Math.abs(mf.futures.change))+" 口）"):"—";
     flow=`<div class="card"><h2>今天資金往哪裡走（${mf.date}）</h2>
       <h3>類股漲跌幅（資金流入／流出）</h3><div class="grid"><div>${secRows(mf.sectors?.top)}</div><div>${secRows(mf.sectors?.bottom)}</div></div>
       <h3>外資買超前段（估算金額）</h3>${rankRows(ir.foreign_buy,"foreign_yi","foreign_lots")}
@@ -148,18 +204,25 @@ function render(d){
       <h3>投信賣超前段</h3>${rankRows(ir.trust_sell,"trust_yi","trust_lots")}
       <h3>成交值排行（錢最集中的股票）</h3><table><tr><th>股票</th><th>成交值</th><th>漲跌</th></tr>`+
       (mf.turnover_top||[]).map(x=>`<tr><td>${x.name} ${x.code}</td><td>${fmt(x.amount_yi,1)} 億</td><td class="${cls(x.change_pct)}">${sign(x.change_pct)}%</td></tr>`).join("")+
-      `</table>
-      <h3>籌碼溫度</h3>
+      `</table><h3>籌碼溫度</h3>
       <div class="row"><span>漲停／跌停家數</span><span>${up?up.limit:"—"} 檔／${dn?dn.limit:"—"} 檔</span></div>
       <div class="row"><span>融資餘額（${mf.margin_date||"—"}）</span><span class="${cls(mf.margin?.change_yi)}">${mf.margin?fmt(mf.margin.balance_yi,1)+" 億（"+(mf.margin.change_yi>0?"+":"")+fmt(mf.margin.change_yi,1)+" 億）":"—"}</span></div>
-      <div class="row"><span>外資台指期未平倉</span><span class="${cls(mf.futures?.net_oi)}">${mf.futures?(mf.futures.net_oi<0?"淨空單 ":"淨多單 ")+fmt(Math.abs(mf.futures.net_oi))+" 口（較前日 "+(mf.futures.change>0?"+":"")+fmt(mf.futures.change)+" 口）":"—"}</span></div>
-      <div class="sig" style="margin-top:8px">${mf.note}融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>`;
+      <div class="row"><span>外資台指期未平倉</span><span>${fut}</span></div>
+      <div class="sig">${mf.note}融資為證交所信用交易統計（公布落後一日）；台指期為期交所三大法人未平倉。法人個股金額為估算，總額以三大法人卡為準。</div></div>`;
   }
+  const longs=(d.screen?.picks||[]).map(p=>pickHtml(p,false)).join("");
+  const shorts=(d.short_screen?.picks||[]).map(p=>pickHtml(p,true)).join("");
+  const picks=`<div class="card"><h2>無聊詹技籌選股（${d.screen?.as_of||"—"}）</h2>
+    <div class="toggle"><button id="btnLong" class="on" onclick="showSide(false)">多方選股</button>
+    <button id="btnShort" onclick="showSide(true)">空方選股</button></div>
+    <div id="longList">${longs||'<div class="muted">選股名單在 Muse 版更新。</div>'}</div>
+    <div id="shortList" style="display:none"><div class="sig" style="margin:0 0 6px">法人棄養＋技術弱勢名單，用來避開接刀、觀察棄養末端；非投資建議、非放空建議。</div>${shorts}</div>
+    <div class="sig">${d.screen?.note||""}</div></div>`;
   document.getElementById("app").innerHTML=`
   <div class="card">
     <div class="muted">加權指數</div>
     <div class="big">${fmt(t.price,2)}</div>
-    <div class="${cls(t.change)}" style="font-size:18px">${sign(t.change)}（${sign(t.change_pct)}%）</div>
+    <div class="${cls(t.change)}" style="font-size:18px;font-weight:700">${sign(t.change)}（${sign(t.change_pct)}%）</div>
     <div class="row"><span>上方關卡</span><span>${above?fmt(above.v)+" "+above.label+"，差 "+fmt(above.v-t.price)+" 點":"—"}</span></div>
     <div class="row"><span>下方關卡</span><span>${below?fmt(below.v)+" "+below.label+"，守 +" + fmt(t.price-below.v)+" 點":"—"}</span></div>
     <div class="row"><span>均線</span><span>${ma(d.taiex_ma,t.price)}</span></div>
@@ -172,18 +235,24 @@ function render(d){
     <div class="row"><span>台積電均線</span><span>${ma(d.tsmc_ma,s.price)}</span></div>
     <div class="row"><span>0050</span><span class="${cls(e.change)}">${fmt(e.price,2)}（${sign(e.change_pct)}%）</span></div>
   </div>
-  <div class="card"><h2>三大法人（${d.institutions_date||"—"}）</h2>
-    <div class="row"><span>外資</span><span class="${cls(d.institutions?.foreign)}">${yi(d.institutions?.foreign)}</span></div>
-    <div class="row"><span>投信</span><span class="${cls(d.institutions?.trust)}">${yi(d.institutions?.trust)}</span></div>
-    <div class="row"><span>自營商</span><span class="${cls(d.institutions?.dealer)}">${yi(d.institutions?.dealer)}</span></div>
-  </div>
+  <div class="card"><h2>三大法人（${d.institutions_date||"—"}）</h2><div class="inst">
+    <div class="cell"><div class="who">外資</div><div class="amt ${cls(d.institutions?.foreign)}">${yi(d.institutions?.foreign)}</div></div>
+    <div class="cell"><div class="who">投信</div><div class="amt ${cls(d.institutions?.trust)}">${yi(d.institutions?.trust)}</div></div>
+    <div class="cell"><div class="who">自營商</div><div class="amt ${cls(d.institutions?.dealer)}">${yi(d.institutions?.dealer)}</div></div>
+  </div></div>
   ${flow}
-  ${picks}
-  ${shorts}`;
+  ${picks}`;
   document.getElementById("foot").textContent=
     `資料更新：${d.updated_at}（Asia/Taipei）。來源：${d.source}。關鍵價位為公開盤勢判讀，非預測、非投資建議。`;
 }
-fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(render).catch(()=>{const f=document.getElementById("foot");if(f&&!f.textContent.includes("即時載入失敗"))f.textContent+="（即時載入失敗，顯示上次快照）";});
+function showSide(short){
+  document.getElementById("longList").style.display=short?"none":"";
+  document.getElementById("shortList").style.display=short?"":"none";
+  document.getElementById("btnLong").classList.toggle("on",!short);
+  document.getElementById("btnShort").classList.toggle("on",short);
+}
+fetch("data.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(render)
+.catch(()=>{const f=document.getElementById("foot");if(f&&!f.textContent.includes("即時載入失敗"))f.textContent+="（即時載入失敗，顯示上次快照）";});
 </script>
 </body>
 </html>

@@ -179,7 +179,7 @@ def screen(prices, days=None):
             signals.append(f"土洋同買{a['both_days']}天")
         p = (prices or {}).get(code, {})
         picks.append({"code": code, "name": a["name"], "score": min(100, round(score)),
-                      "close": p.get("close"), "signals": signals,
+                      "close": p.get("close"), "change_pct": p.get("change_pct"), "signals": signals,
                       "trust_lots_5d": round(a["trust_sum"] / 1000),
                       "foreign_lots_5d": round(a["foreign_sum"] / 1000)})
     picks.sort(key=lambda x: -x["score"])
@@ -214,7 +214,7 @@ def short_screen(prices, days=None):
             signals.append(f"土洋同賣{a['both_sell_days']}天")
         p = (prices or {}).get(code, {})
         cands.append({"code": code, "name": a["name"], "score": round(score),
-                      "close": p.get("close"), "signals": signals,
+                      "close": p.get("close"), "change_pct": p.get("change_pct"), "signals": signals,
                       "trust_lots_5d": round(a["trust_sum"] / 1000),
                       "foreign_lots_5d": round(a["foreign_sum"] / 1000)})
     cands.sort(key=lambda x: -x["score"])
