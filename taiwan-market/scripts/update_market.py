@@ -30,7 +30,18 @@ def mis_quotes():
     for m in d.get("msgArray", []):
         z, y = num(m.get("z")), num(m.get("y"))
         if z is None:
-            z = y
+            # 盤中該 tick 無成交時 z 為 "-"，改用最佳買賣價中點，
+            # 不要誤用昨收（會把跳空行情顯示成平盤）。
+            bid = num(str(m.get("b") or "").split("_")[0])
+            ask = num(str(m.get("a") or "").split("_")[0])
+            if bid is not None and ask is not None:
+                z = round((bid + ask) / 2, 2)
+            elif bid is not None:
+                z = bid
+            elif ask is not None:
+                z = ask
+            else:
+                z = y
         out[m.get("c")] = {
             "name": m.get("n"), "price": z, "prev_close": y,
             "change": round(z - y, 2) if z is not None and y else None,
